@@ -1,0 +1,104 @@
+public struct Plateau: PPlateau{
+    public var jeu : [[Carte]] = [[]]
+    public var position_carte_vide: [Int] = [-1,-1] //tableau de 2 termes le premier est la ligne, le deuxieme la collonne 
+    public var pioche : Pioche = Pioche()
+
+    mutating func pousser_carte(direction: Directions, carte: Carte) {
+        if direction == Directions.droite{ //quand on pousse la carte VERS la droite
+            var pos: Int = position_carte_vide[1] //nouvelle variable qui traque la position de la carte vide au court des déplacements
+            var stock: Carte
+            while pos != (jeu.count-1){
+                stock = jeu[position_carte_vide[0]][pos]
+                jeu[position_carte_vide[0]][pos] = jeu[position_carte_vide[0]][pos+1]
+                jeu[position_carte_vide[0]][pos+1] = stock
+                pos += 1
+            }
+            jeu[position_carte_vide[0]][pos] = carte
+        }
+        if direction == Directions.gauche{ //quand on pousse la carte VERS la gauche
+            var pos: Int = position_carte_vide[1] //nouvelle variable qui traque la position de la carte vide au court des déplacements
+            var stock: Carte
+            while pos != 0{
+                stock = jeu[position_carte_vide[0]][pos]
+                jeu[position_carte_vide[0]][pos] = jeu[position_carte_vide[0]][pos-1]
+                jeu[position_carte_vide[0]][pos-1] = stock
+                pos -= 1
+            }
+            jeu[position_carte_vide[0]][pos] = carte
+        }
+        if direction == Directions.bas{ //quand on pousse la carte VERS le bas
+            var pos: Int = position_carte_vide[0] //nouvelle variable qui traque la position de la carte vide au court des déplacements
+            var stock: Carte
+            while pos != 0{
+                stock = jeu[pos][position_carte_vide[1]]
+                jeu[pos][position_carte_vide[1]] = jeu[pos-1][position_carte_vide[1]]
+                jeu[pos-1][position_carte_vide[1]] = stock
+                pos -= 1
+            }
+        }
+        if direction == Directions.haut{ //quand on pousse la carte VERS le haut
+            var pos: Int = position_carte_vide[0] //nouvelle variable qui traque la position de la carte vide au court des déplacements
+            var stock: Carte
+            while pos != (jeu.count-1){
+                stock = jeu[pos][position_carte_vide[1]]
+                jeu[pos][position_carte_vide[1]] = jeu[pos+1][position_carte_vide[1]]
+                jeu[pos+1][position_carte_vide[1]] = stock
+                pos += 1
+            }
+            jeu[pos][position_carte_vide[1]] = carte
+        }
+    }
+
+    //axe sert a savoir si c'est une ligne ou une collone
+    // 0 = ligne, 1 = colonne
+    public func possible_bouger_ligne(ligne: Int, axe: Int) -> Bool {
+        if axe == 0 && ligne == position_carte_vide[0]{
+            return true
+        }
+        if axe == 1 && ligne == position_carte_vide[1]{
+            return true
+        } 
+        else{
+            return false
+        }
+    }
+    public mutating func enlever_carte(position:[Int]){
+        pioche.ajouter_carte_pioche(carte:jeu[position[0]][position[1]])
+        jeu[position[0]][position[1]] = Carte(v: -1)    
+    }
+
+    public func calcul_score() -> Int{
+        var score: Int = 0
+        for i: Int in 0...(jeu.count){
+            for j: Int in 0...(jeu[i].count){
+                if annule_valeur(position: [i, j]) == false{
+                    score += jeu[i][j].valeur
+                }
+            }
+        }
+        return score
+    }
+    public func annule_valeur(position:[Int]) -> Bool{
+        if position[0]+1 <= jeu.count{
+            if jeu[position[0]+1][position[1]].valeur == jeu[position[0]][position[1]].valeur{
+                return true
+            }
+        }
+        if position[0]-1 >= 0{
+            if jeu[position[0]-1][position[1]].valeur == jeu[position[0]][position[1]].valeur{
+                return true
+            }
+        }
+                if position[1]+1 <= jeu.count{
+            if jeu[position[1]+1][position[1]].valeur == jeu[position[0]][position[1]].valeur{
+                return true
+            }
+        }
+        if position[1]-1 >= 0{
+            if jeu[position[1]-1][position[1]].valeur == jeu[position[0]][position[1]].valeur{
+                return true
+            }
+        }
+        return false
+    }
+}

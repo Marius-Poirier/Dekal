@@ -1,9 +1,10 @@
-enum Directions {
-    case haut
-    case bas
-    case droite
-    case gauche
+enum Directions: String {
+    case haut = "haut"
+    case bas = "bas"
+    case droite = "droite"
+    case gauche = "gauche"
 }
+
 
 public struct Joueur: Pjoueur, Equatable{
     public var score : Int = 0

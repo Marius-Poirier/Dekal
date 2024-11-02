@@ -1,3 +1,5 @@
+import Foundation
+
 public struct Partie : PPartie{
     public var quiJoue: Joueur
     public var nombreDeTourRestant: Int = 9
@@ -53,6 +55,8 @@ public struct Partie : PPartie{
     public func savoirNombreDeTourRestant() -> Int {
         return nombreDeTourRestant
     }
+
+    //Ajouter dans PPartie
     public func distribuer() -> [Carte]{
         var paquet_carte: [Carte] = []
         for _ in 1...10{
@@ -63,5 +67,17 @@ public struct Partie : PPartie{
         return paquet_carte 
     }
 
+    //Ajouter dans PPartie
+    public func CreeLesJeux(Cartes:inout [Carte]) ->[[Carte]]{
+        var jeuJoueur: [[Carte]] = Array(repeating: Array(repeating: Carte(v:-1), count: 3), count: 3)
+        for i in 0..<3{
+            for j in 0..<3{
+                let randomInt = i*j//Int(arc4random_uniform(UInt32(Cartes.count)))
+                jeuJoueur[i][j]=Cartes[i]
+                Cartes.remove(at : randomInt)
+            }
+        }
+        return jeuJoueur
+    }
 
 }

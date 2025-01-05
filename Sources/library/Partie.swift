@@ -1,8 +1,12 @@
-public struct Partie : PPartie{
+public struct Partie : PPartie,CustomStringConvertible{
     public var quiJoue: Joueur
     public var nombreDeTourRestant: Int = 9
     var phaseDeJeu: PhaseDeJeu = PhaseDeJeu.pioche
     public var joueurs : [Joueur]
+
+        public var description: String {
+        return "joueur actif: \(quiJoue.nom), nb de tours restants: \(nombreDeTourRestant), phase: \(phaseDeJeu)"
+    }
 
     public init(quiJoue: Joueur,joueurs : [Joueur]){
         self.quiJoue = quiJoue
@@ -59,8 +63,9 @@ public struct Partie : PPartie{
             for j: Int in 1...10{
                 paquet_carte.append(Carte(v: j))
             }
+        paquet_carte.shuffle()
         }
-        return paquet_carte 
+        return paquet_carte
     }
 
 

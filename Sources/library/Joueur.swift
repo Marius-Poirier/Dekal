@@ -5,12 +5,18 @@ enum Directions {
     case gauche
 }
 
-public struct Joueur: Pjoueur, Equatable{
+public struct Joueur: Pjoueur, Equatable,CustomStringConvertible{
     public var score : Int = 0
     public var plateau : Plateau 
+    public let nom: String
 
-    public init(){
+    public var description: String {
+        return "\(nom),\(score),\(plateau)"
+    }
+
+    public init(n:String){
         self.plateau = Plateau()
+        self.nom = n
     }
 
     public static func == (lhs: Joueur, rhs: Joueur) -> Bool {

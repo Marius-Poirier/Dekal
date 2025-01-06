@@ -3,6 +3,7 @@ public struct Partie : PPartie,CustomStringConvertible{
     public var nombreDeTourRestant: Int = 9
     var phaseDeJeu: PhaseDeJeu = PhaseDeJeu.pioche
     public var joueurs : [Joueur]
+    public var pioche : Pioche 
 
         public var description: String {
         return "joueur actif: \(quiJoue.nom), nb de tours restants: \(nombreDeTourRestant), phase: \(phaseDeJeu)"
@@ -11,10 +12,16 @@ public struct Partie : PPartie,CustomStringConvertible{
     public init(quiJoue: Joueur,joueurs : [Joueur]){
         self.quiJoue = quiJoue
         self.joueurs = joueurs
+        self.pioche = Pioche(taille: joueurs.count)
     }
 
     public func sontEgal(joueur1: Joueur, joueur2: Joueur) -> Bool {
         return joueur1 == joueur2 // Comparaison entre les joueurs
+    }
+
+    public mutating func enlever_carte_joueur(position:[Int], joueur:Int){
+        pioche.ajouter_carte_pioche(carte:joueurs[joueur].plateau.jeu[position[0]][position[1]])
+        joueurs[joueur].plateau.enlever_carte(position: position)
     }
 
     public mutating func ProchainJoueur() -> Joueur {

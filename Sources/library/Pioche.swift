@@ -2,8 +2,8 @@ public struct Pioche: PPioche,CustomStringConvertible {
      var pioche: [Carte] // Propriété pour stocker les cartes, accessible en lecture seule publiquement
 
     // Initialisation avec une taille définie
-    public init() {
-        self.pioche = Array(repeating: Carte(v: -1), count: 4)
+    public init(taille: Int) {
+        self.pioche = Array(repeating: Carte(v: -1), count: taille)
     }
 
     public var description: String {

@@ -19,7 +19,7 @@ func initialiser_partie(nb_joueurs:Int, noms_joueurs:[String]) -> Partie
 var partie: Partie
 
 
-partie = initialiser_partie(nb_joueurs: 1, noms_joueurs: ["Marius"])
+partie = initialiser_partie(nb_joueurs: 2, noms_joueurs: ["Marius","Clement"])
 
 // print(joueurs)
 // print("##################################################################################################")
@@ -28,7 +28,7 @@ partie = initialiser_partie(nb_joueurs: 1, noms_joueurs: ["Marius"])
 // print(partie)
 // print("##################################################################################################")
 // print(joueurs[0].plateau)
-print(partie.joueurs[0].plateau.pioche)
+print(partie.pioche)
 
 func tour_pioche(partie: inout Partie) {
     for j: Int in 0..<partie.joueurs.count {
@@ -63,7 +63,7 @@ func tour_pioche(partie: inout Partie) {
         }
         
         // Appeler la méthode de sélection avec des positions valides
-        partie.joueurs[j].selectionner_carte_jeu(position: [ligne, colonne])
+        partie.enlever_carte_joueur(position:[ligne,colonne], joueur:j)
         partie.modifierPhaseDeJeu()
     }
 }
@@ -72,4 +72,4 @@ func tour_pioche(partie: inout Partie) {
 tour_pioche(partie: &partie)
 print(partie)
 print(partie.joueurs)
-print(partie.joueurs[0].plateau.pioche)
+print(partie.pioche)

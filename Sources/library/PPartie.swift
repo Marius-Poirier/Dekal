@@ -25,4 +25,7 @@ protocol PPartie {
 
     //Modifie la phase du jeu
     mutating func modifierPhaseDeJeu()
+
+    //Enleve une carte d'un joueur pour la placer dans la pioche
+    mutating func enlever_carte_joueur(position:[Int], joueur:Int)
 }

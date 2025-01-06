@@ -1,8 +1,6 @@
 public struct Plateau: PPlateau,CustomStringConvertible{
     public var jeu : [[Carte]] = Array(repeating: Array(repeating: Carte(v: -1), count: 3), count: 3)
     public var position_carte_vide: [Int] = [-1,-1] //tableau de 2 termes le premier est la ligne, le deuxieme la collonne 
-    public var pioche : Pioche = Pioche()
-
     public var description: String {
         var retour : String = ""
         for elt: [Carte] in jeu{
@@ -70,7 +68,6 @@ public struct Plateau: PPlateau,CustomStringConvertible{
         }
     }
     public mutating func enlever_carte(position:[Int]){
-        pioche.ajouter_carte_pioche(carte:jeu[position[0]][position[1]])
         jeu[position[0]][position[1]] = Carte(v: -1)    
     }
 

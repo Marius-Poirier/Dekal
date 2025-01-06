@@ -1,0 +1,22 @@
+{
+    "configurations": [
+        {
+            "type": "lldb",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:projetpiscine}",
+            "name": "Debug projetpiscine",
+            "program": "${workspaceFolder:projetpiscine}/.build/debug/projetpiscine",
+            "preLaunchTask": "swift: Build Debug projetpiscine"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:projetpiscine}",
+            "name": "Release projetpiscine",
+            "program": "${workspaceFolder:projetpiscine}/.build/release/projetpiscine",
+            "preLaunchTask": "swift: Build Release projetpiscine"
+        }
+    ]
+}

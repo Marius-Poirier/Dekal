@@ -18,7 +18,7 @@ public struct Partie : PPartie,CustomStringConvertible{
     }
 
     public mutating func ProchainJoueur() -> Joueur {
-        var i = 0
+        var i: Int = 0
         // On cherche l'indice du joueur actuel
         while i < joueurs.count && !sontEgal(joueur1: joueurs[i], joueur2: quiJoue) {
             i += 1

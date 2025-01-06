@@ -1,8 +1,15 @@
-public struct Plateau: PPlateau{
+public struct Plateau: PPlateau,CustomStringConvertible{
     public var jeu : [[Carte]] = Array(repeating: Array(repeating: Carte(v: -1), count: 3), count: 3)
     public var position_carte_vide: [Int] = [-1,-1] //tableau de 2 termes le premier est la ligne, le deuxieme la collonne 
     public var pioche : Pioche = Pioche()
 
+    public var description: String {
+        var retour : String = ""
+        for elt: [Carte] in jeu{
+            retour += "\(elt)\n"
+        }
+        return "\(retour)"
+    }
     mutating func pousser_carte(direction: Directions, carte: Carte) {
         if direction == Directions.droite{ //quand on pousse la carte VERS la droite
             var pos: Int = position_carte_vide[1] //nouvelle variable qui traque la position de la carte vide au court des déplacements

@@ -1,5 +1,5 @@
 protocol PPioche{
-    var pioche : [Carte?] {get set}//Pioc
+    var pioche : [Carte] {get set}//Pioc
 
     //La fonction enleve une carte de la pioche qui sera mise dans le jeu d'un joueur
     //precondition : la pioche possede au moins une carte

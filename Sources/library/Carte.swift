@@ -3,6 +3,9 @@ public struct Carte : PCarte,CustomStringConvertible {
     public var EstVisible: Bool = false
 
     public var description: String {
+        if valeur == -1{
+            return "."
+        }
         var signe: String
         if EstVisible{
             signe = "O"

@@ -15,7 +15,7 @@ public func initialiser_partie(nb_joueurs:Int, noms_joueurs:[String]) -> Partie
     return game
 }
 
-public func tour_pioche(partie: inout Partie) {
+public func phase_pioche(partie: inout Partie) {
     for j: Int in 0..<partie.joueurs.count {
         print(partie.joueurs[j].nom,"\n",partie.joueurs[j].plateau)
         

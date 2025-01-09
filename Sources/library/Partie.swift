@@ -74,6 +74,5 @@ public struct Partie : PPartie,CustomStringConvertible{
         }
         return paquet_carte
     }
-
-
 }
+

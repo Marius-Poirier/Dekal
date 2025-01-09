@@ -74,8 +74,8 @@ public struct Plateau: PPlateau,CustomStringConvertible{
 
     public func calcul_score() -> Int{
         var score: Int = 0
-        for i: Int in 0...(jeu.count){
-            for j: Int in 0...(jeu[i].count){
+        for i: Int in 0...(jeu.count-1){
+            for j: Int in 0...(jeu[i].count-1){
                 if annule_valeur(position: [i, j]) == false{
                     score += jeu[i][j].valeur
                 }
@@ -83,29 +83,40 @@ public struct Plateau: PPlateau,CustomStringConvertible{
         }
         return score
     }
-    public func annule_valeur(position:[Int]) -> Bool{
-        if position[0]+1 <= jeu.count{
-            if jeu[position[0]+1][position[1]].valeur == jeu[position[0]][position[1]].valeur{
+    public func annule_valeur(position: [Int]) -> Bool {
+        let ligne = position[0]
+        let colonne = position[1]
+
+        // Vérifie que la position est valide
+        guard ligne >= 0, ligne < jeu.count, colonne >= 0, colonne < jeu[0].count else {
+            return false
+        }
+
+        // Vérifie les cartes adjacentes en respectant les limites
+        if ligne + 1 < jeu.count {
+            if jeu[ligne + 1][colonne].valeur == jeu[ligne][colonne].valeur {
                 return true
             }
         }
-        if position[0]-1 >= 0{
-            if jeu[position[0]-1][position[1]].valeur == jeu[position[0]][position[1]].valeur{
+        if ligne - 1 >= 0 {
+            if jeu[ligne - 1][colonne].valeur == jeu[ligne][colonne].valeur {
                 return true
             }
         }
-                if position[1]+1 <= jeu.count{
-            if jeu[position[1]+1][position[1]].valeur == jeu[position[0]][position[1]].valeur{
+        if colonne + 1 < jeu[ligne].count {
+            if jeu[ligne][colonne + 1].valeur == jeu[ligne][colonne].valeur {
                 return true
             }
         }
-        if position[1]-1 >= 0{
-            if jeu[position[1]-1][position[1]].valeur == jeu[position[0]][position[1]].valeur{
+        if colonne - 1 >= 0 {
+            if jeu[ligne][colonne - 1].valeur == jeu[ligne][colonne].valeur {
                 return true
             }
         }
+
         return false
     }
+
 
     public mutating func inititaliser_jeu(paquet: inout [Carte]){
         for j: Int in 0...2{
@@ -116,3 +127,4 @@ public struct Plateau: PPlateau,CustomStringConvertible{
         }
     }
 }
+

@@ -53,3 +53,49 @@ public func phase_pioche(partie: inout Partie) {
     }
 }
 
+public func phase_dekal(partie: inout Partie) {
+    for j: Int in 0..<partie.joueurs.count {
+        print("pioche: ","\n",partie.pioche)
+        print(partie.joueurs[j].nom,"\n",partie.joueurs[j].plateau)
+
+        // Obtenir un indice valide
+        var indice: Int = -1
+        var indiceValide: Bool = false
+        while !indiceValide {
+            print("Entrez l'indice de la carte a prendre dans la pioche (entre 0 et \(partie.joueurs[j].plateau.jeu.count - 1)): ", terminator: "")
+            if let input1: String = readLine(), let valeur: Int = Int(input1), 
+               valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {
+                indice = valeur
+                indiceValide = true
+            } else {
+                print("Entrée invalide. Veuillez entrer un nombre valide pour l'indice de la carte.")
+            }
+        }
+
+        // Obtenir une direction valide
+        var direction: Directions
+        var directionValide: Bool = false
+        while !directionValide {
+            print("Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): ", terminator: "")
+            if let input1: String = readLine(), let valeur: String = String(input1), 
+                (valeur == "haut" || valeur == "bas" || valeur == "droite" || valeur == "gauche") {
+                if valeur == "haut"{
+                    direction = Directions.haut
+                }
+                if valeur == "bas"{
+                    direction = Directions.bas
+                }
+                if valeur == "droite"{
+                    direction = Directions.droite
+                }
+                if valeur == "gauche"{
+                    direction = Directions.gauche
+                }
+                directionValide = true 
+            } else {
+                print("Entrée invalide. Veuillez entrer un nombre valide pour l'indice de la carte.")
+            }
+        }
+        partie.joueurs[j].plateau.pousser_carte(direction: direction, carte: partie.pioche.enlever_carte_pioche(position: indice))
+    }
+}

@@ -1,4 +1,4 @@
-enum Directions {
+public enum Directions {
     case haut
     case bas
     case droite

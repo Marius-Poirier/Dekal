@@ -62,7 +62,7 @@ public func phase_dekal(partie: inout Partie) {
         var indice: Int = -1
         var indiceValide: Bool = false
         while !indiceValide {
-            print("Entrez l'indice de la carte a prendre dans la pioche (entre 0 et \(partie.joueurs[j].plateau.jeu.count - 1)): ", terminator: "")
+            print("Entrez l'indice de la carte a prendre dans la pioche (entre 0 et \(partie.joueurs.count - 1)): ", terminator: "")
             if let input1: String = readLine(), let valeur: Int = Int(input1), 
                valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {
                 indice = valeur
@@ -73,11 +73,11 @@ public func phase_dekal(partie: inout Partie) {
         }
 
         // Obtenir une direction valide
-        var direction: Directions
+        var direction: Directions = Directions.gauche
         var directionValide: Bool = false
         while !directionValide {
             print("Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): ", terminator: "")
-            if let input1: String = readLine(), let valeur: String = String(input1), 
+            if let valeur: String = readLine(), 
                 (valeur == "haut" || valeur == "bas" || valeur == "droite" || valeur == "gauche") {
                 if valeur == "haut"{
                     direction = Directions.haut

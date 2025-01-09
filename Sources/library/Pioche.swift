@@ -24,7 +24,6 @@ public struct Pioche: PPioche,CustomStringConvertible {
         var i: Int = 0
         var trouve: Bool = false
         while i < pioche.count && trouve == false {
-            print(i)
             if pioche[i].valeur == -1{
                 pioche[i] = carte
                 trouve = true

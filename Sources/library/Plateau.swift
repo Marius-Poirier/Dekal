@@ -1,6 +1,7 @@
 public struct Plateau: PPlateau,CustomStringConvertible{
     public var jeu : [[Carte]] = Array(repeating: Array(repeating: Carte(v: -1), count: 3), count: 3)
     public var position_carte_vide: [Int] = [-1,-1] //tableau de 2 termes le premier est la ligne, le deuxieme la collonne 
+    
     public var description: String {
         var retour : String = ""
         for elt: [Carte] in jeu{

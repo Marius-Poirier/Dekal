@@ -10,16 +10,29 @@ public struct Pioche: PPioche,CustomStringConvertible {
         return "\(pioche)"
     }
 
-    // Enlever une carte à une position donnée
-    public mutating func enlever_carte_pioche(position: Int) ->Carte {
-        guard position >= 0 && position < pioche.count else {
-            print("Erreur : l'emplacement choisi n'est pas valable.")
-            return Carte(v:-1)
+    public mutating func enlever_carte_pioche(position: Int) -> Carte {
+        while true {
+            // Vérifie que l'indice est dans les limites
+            if position >= 0 && position < pioche.count {
+                let carte = pioche[position]
+                if carte.valeur != -1 { // Vérifie que la carte n'est pas vide
+                    pioche[position] = Carte(v: -1)
+                    return carte
+                } else {
+                    print("Erreur : La carte choisie est vide.")
+                }
+            } else {
+                print("Erreur : l'emplacement choisi n'est pas valable.")
+            }
+
+            // Demande une nouvelle entrée à l'utilisateur
+            print("Veuillez entrer une nouvelle position valide :")
+            if let input = readLine(), let nouvellePosition = Int(input) {
+                return enlever_carte_pioche(position: nouvellePosition)
+            }
         }
-        let carte:Carte = pioche[position]
-        pioche[position] = Carte(v: -1)
-        return carte
     }
+
 
     // Ajouter une carte à la première position disponible
     public mutating func ajouter_carte_pioche(carte: Carte) {

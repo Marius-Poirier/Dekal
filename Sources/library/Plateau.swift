@@ -10,50 +10,52 @@ public struct Plateau: PPlateau,CustomStringConvertible{
         return "\(retour)"
     }
     mutating func pousser_carte(direction: Directions, carte: Carte) {
-        if direction == Directions.droite{ //quand on pousse la carte VERS la droite
-            var pos: Int = position_carte_vide[1] //nouvelle variable qui traque la position de la carte vide au court des déplacements
-            var stock: Carte
-            while pos != (jeu.count-1){
-                stock = jeu[position_carte_vide[0]][pos]
-                jeu[position_carte_vide[0]][pos] = jeu[position_carte_vide[0]][pos+1]
-                jeu[position_carte_vide[0]][pos+1] = stock
+        let lignes = jeu.count
+        let colonnes = jeu[0].count
+
+        switch direction {
+        case .droite:
+            guard position_carte_vide[1] >= 0, position_carte_vide[1] < colonnes - 1 else { return }
+            var pos = position_carte_vide[1]
+            while pos < colonnes - 1 {
+                jeu[position_carte_vide[0]][pos] = jeu[position_carte_vide[0]][pos + 1]
                 pos += 1
             }
             jeu[position_carte_vide[0]][pos] = carte
-        }
-        if direction == Directions.gauche{ //quand on pousse la carte VERS la gauche
-            var pos: Int = position_carte_vide[1] //nouvelle variable qui traque la position de la carte vide au court des déplacements
-            var stock: Carte
-            while pos != 0{
-                stock = jeu[position_carte_vide[0]][pos]
-                jeu[position_carte_vide[0]][pos] = jeu[position_carte_vide[0]][pos-1]
-                jeu[position_carte_vide[0]][pos-1] = stock
+            position_carte_vide[1] = pos
+
+        case .gauche:
+            guard position_carte_vide[1] > 0, position_carte_vide[1] < colonnes else { return }
+            var pos = position_carte_vide[1]
+            while pos > 0 {
+                jeu[position_carte_vide[0]][pos] = jeu[position_carte_vide[0]][pos - 1]
                 pos -= 1
             }
             jeu[position_carte_vide[0]][pos] = carte
-        }
-        if direction == Directions.bas{ //quand on pousse la carte VERS le bas
-            var pos: Int = position_carte_vide[0] //nouvelle variable qui traque la position de la carte vide au court des déplacements
-            var stock: Carte
-            while pos != 0{
-                stock = jeu[pos][position_carte_vide[1]]
-                jeu[pos][position_carte_vide[1]] = jeu[pos-1][position_carte_vide[1]]
-                jeu[pos-1][position_carte_vide[1]] = stock
-                pos -= 1
-            }
-        }
-        if direction == Directions.haut{ //quand on pousse la carte VERS le haut
-            var pos: Int = position_carte_vide[0] //nouvelle variable qui traque la position de la carte vide au court des déplacements
-            var stock: Carte
-            while pos != (jeu.count-1){
-                stock = jeu[pos][position_carte_vide[1]]
-                jeu[pos][position_carte_vide[1]] = jeu[pos+1][position_carte_vide[1]]
-                jeu[pos+1][position_carte_vide[1]] = stock
+            position_carte_vide[1] = pos
+
+        case .bas:
+            guard position_carte_vide[0] >= 0, position_carte_vide[0] < lignes - 1 else { return }
+            var pos = position_carte_vide[0]
+            while pos < lignes - 1 {
+                jeu[pos][position_carte_vide[1]] = jeu[pos + 1][position_carte_vide[1]]
                 pos += 1
             }
             jeu[pos][position_carte_vide[1]] = carte
+            position_carte_vide[0] = pos
+
+        case .haut:
+            guard position_carte_vide[0] > 0, position_carte_vide[0] < lignes else { return }
+            var pos = position_carte_vide[0]
+            while pos > 0 {
+                jeu[pos][position_carte_vide[1]] = jeu[pos - 1][position_carte_vide[1]]
+                pos -= 1
+            }
+            jeu[pos][position_carte_vide[1]] = carte
+            position_carte_vide[0] = pos
         }
     }
+
 
     //axe sert a savoir si c'est une ligne ou une collone
     // 0 = ligne, 1 = colonne

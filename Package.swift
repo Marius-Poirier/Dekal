@@ -1,7 +1,7 @@
 // swift-tools-version:5.8
 import PackageDescription
 
-let package = Package(
+let package: Package = Package(
     name: "projetpiscine",
     platforms: [
         .macOS(.v12),

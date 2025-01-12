@@ -25,4 +25,7 @@ protocol PPlateau{
     //renvoie true si la carte a une carte adjacente de même valeur, false sinon
     //précondition: le jeu contient pas d'emplacement vide
     func annule_valeur(position:[Int]) -> Bool
+
+    //initialse le jeu en prenant les 9 premières cartes du paquet
+    mutating func inititaliser_jeu(paquet: inout [Carte])
 }

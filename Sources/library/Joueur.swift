@@ -1,4 +1,4 @@
-enum Directions {
+public enum Directions {
     case haut
     case bas
     case droite
@@ -20,7 +20,7 @@ public struct Joueur: Pjoueur, Equatable,CustomStringConvertible{
     }
 
     public static func == (lhs: Joueur, rhs: Joueur) -> Bool {
-        return lhs.score == rhs.score 
+        return lhs.score == rhs.score && lhs.nom == rhs.nom
     }
 
     public mutating func selectionner_carte_jeu(position:[Int]) {

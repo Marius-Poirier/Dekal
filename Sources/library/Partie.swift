@@ -5,7 +5,7 @@
         public var joueurs : [Joueur]
         public var pioche : Pioche 
 
-            public var description: String {
+        public var description: String {
             return "joueur actif: \(quiJoue.nom), nb de tours restants: \(nombreDeTourRestant), phase: \(phaseDeJeu)"
         }
 
@@ -44,6 +44,7 @@
             nombreDeTourRestant -= 1
         }
 
+        //Sert a rien?
         public mutating func modifierPhaseDeJeu() {
             switch phaseDeJeu {
             case .pioche:
@@ -56,6 +57,7 @@
         paquet_carte.shuffle()
         }
 
+
         public func savoirQuiJoue() -> Joueur {
             return quiJoue
         }
@@ -63,6 +65,8 @@
         public func savoirNombreDeTourRestant() -> Int {
             return nombreDeTourRestant
         }
+
+        //Sert a rient?
         public func distribuer() -> [Carte]{
             var paquet_carte: [Carte] = []
             for _ in 1...10{
@@ -74,5 +78,5 @@
             return paquet_carte
         }
     }
-}
+
 

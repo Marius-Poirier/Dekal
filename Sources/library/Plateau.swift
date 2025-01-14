@@ -10,12 +10,13 @@ public struct Plateau: PPlateau,CustomStringConvertible{
         return "\(retour)"
     }
 
+    // Calcul des directions possibles en fonction de la position de la carte vide
     var deplacements_possibles: [Directions]{
         let lignes: Int = jeu.count
         let colonnes: Int = jeu[0].count
         var directions: [Directions] = [Directions.haut, Directions.bas, Directions.droite, Directions.gauche]
         var complet: Bool = true 
-
+        
         if position_carte_vide[1] >= colonnes - 1 {
             directions.remove(at: 2)
             complet = false

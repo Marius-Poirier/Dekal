@@ -27,7 +27,7 @@ public struct Joueur: Pjoueur, Equatable,CustomStringConvertible{
         plateau.enlever_carte(position:position)
     }
 
-    mutating func vouloir_pousser_carte(direction: Directions, carte: Carte) {
-        plateau.pousser_carte(direction: direction, carte: carte)
+    mutating func vouloir_pousser_carte(direction: Directions, carte:inout Carte) {
+        plateau.pousser_carte(direction: direction, carte: &carte)
     }
 }

@@ -8,5 +8,5 @@ protocol Pjoueur{
 
     //demande au plateau de décaler la carte
     //précondition:la carte sélectionnée doit être dans la pioche
-    mutating func vouloir_pousser_carte(direction: Directions, carte:Carte)
+    mutating func vouloir_pousser_carte(direction: Directions, carte:inout Carte)
 }

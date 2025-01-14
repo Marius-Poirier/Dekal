@@ -53,6 +53,7 @@
             case .finTour:
                 phaseDeJeu = .pioche
             }
+        paquet_carte.shuffle()
         }
 
         public func savoirQuiJoue() -> Joueur {
@@ -73,4 +74,5 @@
             return paquet_carte
         }
     }
+}
 

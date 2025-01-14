@@ -6,7 +6,7 @@ protocol PPlateau{
     //décale la ligne concernée dans la bonne direcrtion et insère une nouvelle carte 
     //précondition: la ligne doit pouvoir être bougée -> possible_bouger_ligne == true
     //postcondition: la carte insérée doit être face visible
-    mutating func pousser_carte(direction: Directions, carte: Carte)
+    mutating func pousser_carte(direction: Directions, carte:inout Carte)
 
     //renvoie true si on peut bouger la ligne, false sinon
     func possible_bouger_ligne(ligne: Int, axe: Int) -> Bool

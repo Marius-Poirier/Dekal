@@ -20,7 +20,8 @@ public func phase_pioche(partie: inout Partie) {
         print(partie.joueurs[j].nom,"\n")
         afficherPioche(piocheJeu: partie.pioche)
         print("\n")
-        afficherCartesJoueur(joueur: partie.joueurs[j])
+        print(partie.joueurs[j].plateau.jeu)
+        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
         // Obtenir une colonne valide
         var colonne: Int = -1
         var colonneValide: Bool = false
@@ -61,7 +62,7 @@ public func phase_dekal(partie: inout Partie) {
         afficherPioche(piocheJeu: partie.pioche)
         print("\n")
         print(partie.joueurs[j].nom," :\n")
-        afficherCartesJoueur(joueur: partie.joueurs[j])
+        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
         // Obtenir un indice valide
         var indice: Int = -1
         var indiceValide: Bool = false
@@ -75,15 +76,16 @@ public func phase_dekal(partie: inout Partie) {
                 print("Entrée invalide. Veuillez entrer un nombre valide pour l'indice de la carte.")
             }
         }
-        let carte: Carte = partie.pioche.enlever_carte_pioche(position: indice)
+        var carte: Carte = partie.pioche.enlever_carte_pioche(position: indice)
 
         // Obtenir une direction valide
         var direction: Directions = Directions.gauche
         var directionValide: Bool = false
+        let liste_directions_possibles: [Directions] = partie.joueurs[j].plateau.deplacements_possibles
         while !directionValide {
             print("Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): ", terminator: "")
             if let valeur: String = readLine(), 
-                (valeur == "haut" || valeur == "bas" || valeur == "droite" || valeur == "gauche") {
+                ((valeur == "haut" && liste_directions_possibles.contains(Directions.haut)) || (valeur == "bas" && liste_directions_possibles.contains(Directions.bas)) || (valeur == "droite"  && liste_directions_possibles.contains(Directions.droite)) || (valeur == "gauche" && liste_directions_possibles.contains(Directions.gauche))) {
                 if valeur == "haut"{
                     direction = Directions.haut
                 }
@@ -98,34 +100,10 @@ public func phase_dekal(partie: inout Partie) {
                 }
                 directionValide = true 
             } else {
-                print("Entrée invalide. Veuillez entrer un nombre valide pour l'indice de la carte.")
+                print("Entrée invalide. Veuillez entrer une direction valide pour la direction de la carte.")
             }
         }
-        partie.joueurs[j].plateau.pousser_carte(direction: direction,carte: carte)
-        afficherCartesJoueur(joueur: partie.joueur[j])
-    }
-}
-
-public func afficherCartesJoueur(joueur : Joueur) {
-    let jeuJoueur = joueur.plateau.jeu
-    for i in 0..<jeuJoueur.count {
-        for j in 0..<jeuJoueur[i].count{
-            if jeuJoueur[i][j].estVisible {
-                print("\(jeuJoueur[i][j].valeur)", terminator: "\t")
-            } else {
-                print("/", terminator: "\t")
-            }
-        }
-        print()
-    }
-}
-
-public func afficherPioche(piocheJeu: Pioche) {
-    for carte in piocheJeu.pioche {
-        if carte.valeur==-1 { 
-            print(".", terminator: "\t")
-        } else {
-            print("\(carte.valeur)", terminator: "\t")
-        }
+        partie.joueurs[j].plateau.pousser_carte(direction: direction,carte: &carte)
+        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
     }
 }

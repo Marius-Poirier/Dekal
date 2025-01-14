@@ -17,6 +17,24 @@
             "name": "Release projetpiscine",
             "program": "${workspaceFolder:projetpiscine}/.build/release/projetpiscine",
             "preLaunchTask": "swift: Build Release projetpiscine"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:projetpiscine}",
+            "name": "Debug library",
+            "program": "${workspaceFolder:projetpiscine}/.build/debug/library",
+            "preLaunchTask": "swift: Build Debug library"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:projetpiscine}",
+            "name": "Release library",
+            "program": "${workspaceFolder:projetpiscine}/.build/release/library",
+            "preLaunchTask": "swift: Build Release library"
         }
     ]
 }

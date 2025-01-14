@@ -1,16 +1,14 @@
 import Foundation
 import library  // Importer le module library
 
-var partie: Partie
-
 
 func main(){
-    var nombreJoueur : Int=0
+    var nombreJoueurs : Int=0
 
     //On demande le nombre de joueur
     while true{
-        print("entrez le nombre de joueur (minimum 2):",terminator "" )
-        if let input = readLine(), let valeur = Int(input), valeur >= 2 {
+        print("entrez le nombre de joueur (minimum 2):",terminator: "" )
+        if let input: String = readLine(), let valeur: Int = Int(input), valeur >= 2 {
             nombreJoueurs = valeur
             break
         } else {
@@ -18,20 +16,25 @@ func main(){
         }
 
     }
+    
 
     //On demande le nom des joueurs
     var nomsJoueurs: [String] = Array(repeating: "", count: nombreJoueurs)
-    for i in 0...<nombreJoueurs {
+    var i: Int = 0
+    while i < nombreJoueurs {
         print("Entrez le nom du joueur \(i) : ", terminator: "")
-        if let nom = readLine(), !nom.isEmpty {
-            nomsJoueurs.append(nom)
+        if let nom: String = readLine(), !nom.isEmpty {
+            nomsJoueurs[i] = nom
+            i += 1
         } else {
             print("Nom invalide. Veuillez entrer un nom non valide.")
             i -= 1 // Redemander le nom pour ce joueur
         }
     }
+    print(nomsJoueurs)
 
     //initialisation partie
+    var partie: Partie
     partie = initialiser_partie(nb_joueurs: nombreJoueurs, noms_joueurs: nomsJoueurs)
 
     //On commence le jeu 
@@ -41,7 +44,7 @@ func main(){
         partie.modifierNombreDeTourRestant()
     }
     print("Fin partie")
-    for joueur in partie.joueurs {
+    for joueur: Joueur in partie.joueurs {
         print("- \(joueur.nom) : \(joueur.score) points")
     }
 

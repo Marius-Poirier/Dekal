@@ -9,52 +9,81 @@ public struct Plateau: PPlateau,CustomStringConvertible{
         }
         return "\(retour)"
     }
-    mutating func pousser_carte(direction: Directions, carte: Carte) {
+
+    var deplacements_possibles: [Directions]{
+        let lignes: Int = jeu.count
+        let colonnes: Int = jeu[0].count
+        var directions: [Directions] = [Directions.haut, Directions.bas, Directions.droite, Directions.gauche]
+        var complet: Bool = true 
+
+        if position_carte_vide[1] >= colonnes - 1 {
+            directions.remove(at: 2)
+            complet = false
+        }
+
+        if position_carte_vide[1] <= 0 {
+            directions.remove(at: 3)
+            complet = false
+        }
+
+        if position_carte_vide[0] >= lignes - 1 {
+            directions.remove(at: 1)
+            complet = false
+        }
+
+        if position_carte_vide[0] <= 0 {
+            directions.remove(at: 0)
+            complet = false
+        }
+
+        if complet {
+            directions = [Directions.haut, Directions.bas, Directions.droite, Directions.gauche]
+        }
+        return directions
+    }
+
+    mutating func pousser_carte(direction: Directions, carte: inout Carte) {
+        carte.EstVisible = true
         let lignes = jeu.count
         let colonnes = jeu[0].count
 
+        guard position_carte_vide[0] >= 0, position_carte_vide[0] < lignes,
+            position_carte_vide[1] >= 0, position_carte_vide[1] < colonnes else {
+            print("Erreur : position_carte_vide hors limites.")
+            return
+        }
+
         switch direction {
         case .droite:
-            guard position_carte_vide[1] >= 0, position_carte_vide[1] < colonnes - 1 else { return }
-            var pos = position_carte_vide[1]
-            while pos < colonnes - 1 {
-                jeu[position_carte_vide[0]][pos] = jeu[position_carte_vide[0]][pos + 1]
-                pos += 1
+            for col in stride(from: position_carte_vide[1], to: colonnes - 1, by: 1) {
+                jeu[position_carte_vide[0]][col] = jeu[position_carte_vide[0]][col + 1]
             }
-            jeu[position_carte_vide[0]][pos] = carte
-            position_carte_vide[1] = pos
+            jeu[position_carte_vide[0]][colonnes - 1] = carte
+            position_carte_vide[1] += 1
 
         case .gauche:
-            guard position_carte_vide[1] > 0, position_carte_vide[1] < colonnes else { return }
-            var pos = position_carte_vide[1]
-            while pos > 0 {
-                jeu[position_carte_vide[0]][pos] = jeu[position_carte_vide[0]][pos - 1]
-                pos -= 1
+            for col in stride(from: position_carte_vide[1], to: 0, by: -1) {
+                jeu[position_carte_vide[0]][col] = jeu[position_carte_vide[0]][col - 1]
             }
-            jeu[position_carte_vide[0]][pos] = carte
-            position_carte_vide[1] = pos
+            jeu[position_carte_vide[0]][0] = carte
+            position_carte_vide[1] -= 1
 
         case .bas:
-            guard position_carte_vide[0] >= 0, position_carte_vide[0] < lignes - 1 else { return }
-            var pos = position_carte_vide[0]
-            while pos < lignes - 1 {
-                jeu[pos][position_carte_vide[1]] = jeu[pos + 1][position_carte_vide[1]]
-                pos += 1
+            for collone in stride(from: position_carte_vide[0], to: lignes - 1, by: 1) {
+                jeu[collone][position_carte_vide[1]] = jeu[collone + 1][position_carte_vide[1]]
             }
-            jeu[pos][position_carte_vide[1]] = carte
-            position_carte_vide[0] = pos
+            jeu[lignes - 1][position_carte_vide[1]] = carte
+            position_carte_vide[0] += 1
 
         case .haut:
-            guard position_carte_vide[0] > 0, position_carte_vide[0] < lignes else { return }
-            var pos = position_carte_vide[0]
-            while pos > 0 {
-                jeu[pos][position_carte_vide[1]] = jeu[pos - 1][position_carte_vide[1]]
-                pos -= 1
+            for collone in stride(from: position_carte_vide[0], to: 0, by: -1) {
+                jeu[collone][position_carte_vide[1]] = jeu[collone - 1][position_carte_vide[1]]
             }
-            jeu[pos][position_carte_vide[1]] = carte
-            position_carte_vide[0] = pos
+            jeu[0][position_carte_vide[1]] = carte
+            position_carte_vide[0] -= 1
         }
     }
+
 
 
     //axe sert a savoir si c'est une ligne ou une collone
@@ -71,7 +100,8 @@ public struct Plateau: PPlateau,CustomStringConvertible{
         }
     }
     public mutating func enlever_carte(position:[Int]){
-        jeu[position[0]][position[1]] = Carte(v: -1)    
+        position_carte_vide = position
+        jeu[position[0]][position[1]] = Carte(v: -2)    
     }
 
     public func calcul_score() -> Int{

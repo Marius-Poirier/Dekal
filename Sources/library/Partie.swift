@@ -4,6 +4,7 @@ public struct Partie : PPartie,CustomStringConvertible{
     var phaseDeJeu: PhaseDeJeu = PhaseDeJeu.pioche
     public var joueurs : [Joueur]
     public var pioche : Pioche 
+    public var indice_premier: Int
 
     public var description: String {
         return "joueur actif: \(quiJoue.nom), nb de tours restants: \(nombreDeTourRestant), phase: \(phaseDeJeu)"
@@ -13,6 +14,7 @@ public struct Partie : PPartie,CustomStringConvertible{
         self.quiJoue = quiJoue
         self.joueurs = joueurs
         self.pioche = Pioche(taille: joueurs.count)
+        self.indice_premier = 0
     }
 
     public func sontEgal(joueur1: Joueur, joueur2: Joueur) -> Bool {

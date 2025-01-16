@@ -10,6 +10,7 @@ protocol PPartie {
     var joueurs : [Joueur] {get set} //Liste de joueur qui joue 
     var nombreDeTourRestant : Int {get set}//Nombre de tour avant la fin de la partie
     var phaseDeJeu : PhaseDeJeu {get set}//Donne la phase de jeu actuel 
+    var indice_premier: Int {get set} //indice du premier joueur a jouer ce tour 
 
     //Renvoit le prochain joueur qui va jouer 
     mutating func ProchainJoueur() -> Joueur

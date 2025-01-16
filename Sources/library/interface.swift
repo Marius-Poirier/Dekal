@@ -29,7 +29,9 @@ public func initialiser_partie(nb_joueurs:Int, noms_joueurs:[String]) -> Partie
 // Gère la phase de pioche 
 // Parametre partie: Une instance  de Partie
 public func phase_pioche(partie: inout Partie) {
-    for j: Int in 0..<partie.joueurs.count {
+    var j: Int = partie.indice_premier
+    var compteur: Int = 0
+    while compteur < partie.joueurs.count {
         //Afficher l'etat du jeu
         print(partie.joueurs[j].nom,"\n")
         afficherPioche(piocheJeu: partie.pioche)
@@ -75,8 +77,10 @@ public func phase_pioche(partie: inout Partie) {
         }
         // Appeler la méthode de sélection avec des positions valides
         partie.enlever_carte_joueur(position: [ligne,colonne], joueur: j)
-        partie.modifierPhaseDeJeu()
+        j = (j + 1) % partie.joueurs.count
+        compteur += 1
     }
+    
 }
 
 
@@ -84,7 +88,9 @@ public func phase_pioche(partie: inout Partie) {
 /// Parametre partie: Une instance de Partie 
 public func phase_dekal(partie: inout Partie) {
     //Afficher l'etat du jeu
-    for j: Int in 0..<partie.joueurs.count {
+    var j: Int = partie.indice_premier
+    var compteur: Int = 0
+    while compteur < partie.joueurs.count {
         print("pioche: ","\n")
         afficherPioche(piocheJeu: partie.pioche)
         print("\n")
@@ -133,16 +139,25 @@ public func phase_dekal(partie: inout Partie) {
         //Insertion de la carte dans le jeu et affichage 
         partie.joueurs[j].plateau.pousser_carte(direction: direction,carte: &carte)
         afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
+        j = (j + 1) % partie.joueurs.count
+        compteur += 1
     }
+    partie.indice_premier = (partie.indice_premier + 1) % partie.joueurs.count
+    partie.quiJoue = partie.joueurs[partie.indice_premier]
 }
 
 
 // Determine le premier joueur 
-public func PremierTour(partie: inout Partie) -> Joueur {
+public func PremierTour(partie: inout Partie){
+    var indice_joueur_premier:Int = 0
     var joueurPremier: Joueur = partie.joueurs[0]
     var cartePlusFaible: Int = 11 
 
     for j: Int in 0..<partie.joueurs.count {
+        print(partie.joueurs[j].nom,"\n")
+        afficherPioche(piocheJeu: partie.pioche)
+        print("\n")
+        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
         var colonne: Int = -1
         var ligne: Int = -1
 
@@ -168,85 +183,14 @@ public func PremierTour(partie: inout Partie) -> Joueur {
         }
 
         // Calcul de la carte la plus faible
-        let carte = partie.joueurs[j].plateau.jeu[ligne][colonne]
+        let carte: Carte = partie.joueurs[j].plateau.jeu[ligne][colonne]
         if carte.valeur < cartePlusFaible {
             cartePlusFaible = carte.valeur
             joueurPremier = partie.joueurs[j]
+            indice_joueur_premier = j
         }
         partie.enlever_carte_joueur(position:[ligne,colonne], joueur:j)
-        partie.modifierPhaseDeJeu()
     }
-    return joueurPremier
+    partie.quiJoue = joueurPremier
+    partie.indice_premier = indice_joueur_premier
 }
-
-
-public func phase_dekal2(partie: inout Partie){
-    //On passe par le joueur QuiJoue
-    //On passe au joueur suivant
-    //On appelle la fonction prochain joueur
-    //On rapelle phase_dekal2
-    let joueur1: Joueur=partie.savoirQuiJoue()
-    var joueur: Joueur = partie.quiJoue
-    for j: Int in 0..<partie.joueurs.count{
-        if joueur == partie.joueurs[j]{
-            print("pioche: ","\n")
-            afficherPioche(piocheJeu: partie.pioche)
-            print("\n")
-            print(partie.joueurs[j].nom," :\n")
-            afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
-            // Obtenir un indice valide
-            var indice: Int = -1
-            var indiceValide: Bool = false
-            while !indiceValide {
-            print("Entrez l'indice de la carte a prendre dans la pioche (entre 0 et \(partie.joueurs.count - 1)): ", terminator: "")
-            if let input1: String = readLine(), let valeur: Int = Int(input1), 
-                valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {//condition pour que l'indice de la carte soit valide
-                indice = valeur
-                indiceValide = true
-            } else {
-                print("Entrée invalide. Veuillez entrer un nombre valide pour l'indice de la carte.")
-            }
-            }
-            var carte: Carte = partie.pioche.enlever_carte_pioche(position: indice)
-
-        // Obtenir une direction valide
-            var direction: Directions = Directions.gauche
-            var directionValide: Bool = false
-            let liste_directions_possibles: [Directions] = partie.joueurs[j].plateau.deplacements_possibles
-            while !directionValide {
-                print("Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): ", terminator: "")
-                if let valeur: String = readLine(), //Condition pour une direction valide
-                    ((valeur == "haut" && liste_directions_possibles.contains(Directions.haut)) || (valeur == "bas" && liste_directions_possibles.contains(Directions.bas)) || (valeur == "droite"  && liste_directions_possibles.contains(Directions.droite)) || (valeur == "gauche" && liste_directions_possibles.contains(Directions.gauche))) {
-                    if valeur == "haut"{
-                        direction = Directions.haut
-                    }
-                    if valeur == "bas"{
-                        direction = Directions.bas
-                    }
-                    if valeur == "droite"{
-                        direction = Directions.droite
-                    }
-                    if valeur == "gauche"{
-                        direction = Directions.gauche
-                    }
-                    directionValide = true 
-                    } else {
-                    print("Entrée invalide. Veuillez entrer une direction valide pour la direction de la carte.")
-                    }
-                }
-            partie.joueurs[j].plateau.pousser_carte(direction: direction,carte: &carte)
-            afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
-            partie.ProchainJoueur()
-        }
-
-    }
-    if partie.quiJoue==joueur{
-        return 
-    }else{
-        phase_dekal2(partie: &partie)
-    }
-    
-}
-
-
-

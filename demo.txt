@@ -1,0 +1,429 @@
+Build of product 'projetpiscine' complete! (0.64s)
+entrez le nombre de joueur (minimum 2):2
+Entrez le nom du joueur 0 : MA arius
+Entrez le nom du joueur 1 : Clement
+["Marius", "Clement"]
+Marius 
+
+-1	-1	
+
+/	/	/	
+/	/	/	
+/	/	/	
+Entrez le numéro de la colonne : 0
+Entrez le numéro de la ligne : 1
+Clement 
+
+10	-1	
+
+/	/	/	
+/	/	/	
+/	/	/	
+Entrez le numéro de la colonne : 2
+Entrez le numéro de la ligne : 0
+pioche:  
+
+10	4	
+
+Clement  :
+
+/	/	X	
+/	/	/	
+/	/	/	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 1
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): dru oite
+Entrée invalide. Veuillez entrer une direction valide pour la direction de la carte.
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): gauche
+4	/	/	
+/	/	/	
+/	/	/	
+pioche:  
+
+10	-1	
+
+Marius  :
+
+/	/	/	
+X	/	/	
+/	/	/	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 0
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): droite
+/	/	/	
+/	/	10	
+/	/	/	
+Marius 
+
+-1	-1	
+
+/	/	/	
+/	/	10	
+/	/	/	
+Entrez le nombre de la colonne (entre 0 et 2): 2
+Entrez le nombre de la ligne (entre 0 et 2): 0
+Clement 
+
+10	-1	
+
+4	/	/	
+/	/	/	
+/	/	/	
+Entrez le nombre de la colonne (entre 0 et 2): 0
+Entrez le nombre de la ligne (entre 0 et 2): 1
+pioche:  
+
+10	6	
+
+Marius  :
+
+/	/	X	
+/	/	10	
+/	/	/	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 0
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): bas
+/	/	10	
+/	/	/	
+/	/	10	
+pioche:  
+
+-1	6	
+
+Clement  :
+
+4	/	/	
+X	/	/	
+/	/	/	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 1
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): droite
+4	/	/	
+/	/	6	
+/	/	/	
+Clement 
+
+-1	-1	
+
+4	/	/	
+/	/	6	
+/	/	/	
+Entrez le nombre de la colonne (entre 0 et 2): 1
+Entrez le nombre de la ligne (entre 0 et 2): 0
+Marius 
+
+5	-1	
+
+/	/	10	
+/	/	/	
+/	/	10	
+Entrez le nombre de la colonne (entre 0 et 2): 2
+Entrez le nombre de la ligne (entre 0 et 2): 1
+pioche:  
+
+5	6	
+
+Clement  :
+
+4	X	/	
+/	/	6	
+/	/	/	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 1
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): s droite
+4	/	6	
+/	/	6	
+/	/	/	
+pioche:  
+
+5	-1	
+
+Marius  :
+
+/	/	10	
+/	/	X	
+/	/	10	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 0
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): bas
+/	/	10	
+/	/	10	
+/	/	5	
+Marius 
+
+-1	-1	
+
+/	/	10	
+/	/	10	
+/	/	5	
+Entrez le nombre de la colonne (entre 0 et 2): 0 1
+Entrez le nombre de la ligne (entre 0 et 2): 1
+Clement 
+
+9	-1	
+
+4	/	6	
+/	/	6	
+/	/	/	
+Entrez le nombre de la colonne (entre 0 et 2): 1
+Entrez le nombre de la ligne (entre 0 et 2): 0
+pioche:  
+
+9	9	
+
+Marius  :
+
+/	/	10	
+/	X	10	
+/	/	5	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 0
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): bas
+/	/	10	
+/	/	10	
+/	9	5	
+pioche:  
+
+-1	9	
+
+Clement  :
+
+4	X	6	
+/	/	6	
+/	/	/	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 1
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): droite
+4	6	9	
+/	/	6	
+/	/	/	
+Clement 
+
+-1	-1	
+
+4	6	9	
+/	/	6	
+/	/	/	
+Entrez le nombre de la colonne (entre 0 et 2): 1
+Entrez le nombre de la ligne (entre 0 et 2): 1
+Marius 
+
+7	-1	
+
+/	/	10	
+/	/	10	
+/	9	5	
+Entrez le nombre de la colonne (entre 0 et 2): 0
+Entrez le nombre de la ligne (entre 0 et 2): 2
+pioche:  
+
+7	6	
+
+Clement  :
+
+4	6	9	
+/	X	6	
+/	/	/	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 1
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): droite
+4	6	9	
+/	6	6	
+/	/	/	
+pioche:  
+
+7	-1	
+
+Marius  :
+
+/	/	10	
+/	/	10	
+X	9	5	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 0
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): droite
+/	/	10	
+/	/	10	
+9	5	7	
+Marius 
+
+-1	-1	
+
+/	/	10	
+/	/	10	
+9	5	7	
+Entrez le nombre de la colonne (entre 0 et 2): 0
+Entrez le nombre de la ligne (entre 0 et 2): 0
+Clement 
+
+4	-1	
+
+4	6	9	
+/	6	6	
+/	/	/	
+Entrez le nombre de la colonne (entre 0 et 2): 0
+Entrez le nombre de la ligne (entre 0 et 2): 1
+pioche:  
+
+4	3	
+
+Marius  :
+
+X	/	10	
+/	/	10	
+9	5	7	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 1
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): haut
+Entrée invalide. Veuillez entrer une direction valide pour la direction de la carte.
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): bas
+/	/	10	
+9	/	10	
+3	5	7	
+pioche:  
+
+4	-1	
+
+Clement  :
+
+4	6	9	
+X	6	6	
+/	/	/	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 0
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): haut
+4	6	9	
+4	6	6	
+/	/	/	
+Clement 
+
+-1	-1	
+
+4	6	9	
+4	6	6	
+/	/	/	
+Entrez le nombre de la colonne (entre 0 et 2): 0
+Entrez le nombre de la ligne (entre 0 et 2): 2
+Marius 
+
+7	-1	
+
+/	/	10	
+9	/	10	
+3	5	7	
+Entrez le nombre de la colonne (entre 0 et 2): 0
+Entrez le nombre de la ligne (entre 0 et 2): 0
+pioche:  
+
+7	7	
+
+Clement  :
+
+4	6	9	
+4	6	6	
+X	/	/	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 0
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): droite
+4	6	9	
+4	6	6	
+/	/	7	
+pioche:  
+
+-1	7	
+
+Marius  :
+
+X	/	10	
+9	/	10	
+3	5	7	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 1
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): bas
+9	/	10	
+3	/	10	
+7	5	7	
+Marius 
+
+-1	-1	
+
+9	/	10	
+3	/	10	
+7	5	7	
+Entrez le nombre de la colonne (entre 0 et 2): 1
+Entrez le nombre de la ligne (entre 0 et 2): 1
+Clement 
+
+1	-1	
+
+4	6	9	
+4	6	6	
+/	/	7	
+Entrez le nombre de la colonne (entre 0 et 2): 0
+Entrez le nombre de la ligne (entre 0 et 2): 2
+pioche:  
+
+1	3	
+
+Marius  :
+
+9	/	10	
+3	X	10	
+7	5	7	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 0
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): bas
+9	/	10	
+3	5	10	
+7	1	7	
+pioche:  
+
+-1	3	
+
+Clement  :
+
+4	6	9	
+4	6	6	
+X	/	7	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 1
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): droite
+4	6	9	
+4	6	6	
+/	7	3	
+Clement 
+
+-1	-1	
+
+4	6	9	
+4	6	6	
+/	7	3	
+Entrez le nombre de la colonne (entre 0 et 2): 0
+Entrez le nombre de la ligne (entre 0 et 2): 2
+Marius 
+
+2	-1	
+
+9	/	10	
+3	5	10	
+7	1	7	
+Entrez le nombre de la colonne (entre 0 et 2): 1
+Entrez le nombre de la ligne (entre 0 et 2): 0
+pioche:  
+
+2	10	
+
+Clement  :
+
+4	6	9	
+4	6	6	
+X	7	3	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 0
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): droite
+4	6	9	
+4	6	6	
+7	3	2	
+pioche:  
+
+-1	10	
+
+Marius  :
+
+9	X	10	
+3	5	10	
+7	1	7	
+Entrez l'indice de la carte a prendre dans la pioche (entre 0 et 1): 1
+Entrez la direction de la carte a insérer dans le jeu (parmis les cas suivants: haut,bas,gauche,droite): droite
+9	10	10	
+3	5	10	
+7	1	7	
+Fin partie
+- Marius : 32 points
+- Clement : 21 points
+[?2004h(base) ]0;ubuntu@hp-pret-ig-02: ~/projetpiscine[01;32mubuntu@hp-pret-ig-02[00m:[01;34m~/projetpiscine[00m$ [?2004l
+
+exit

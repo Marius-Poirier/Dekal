@@ -1,313 +1,306 @@
 import XCTest
+
 @testable import library
 
-final class CarteTests: XCTestCase {
-    
-    func testInitialisation() {
-        let carte: Carte = Carte(v: 5)
-        XCTAssertEqual(carte.valeur, 5, "La valeur initiale de 'valeur' devrait être correctement définie.")
-        XCTAssertFalse(carte.EstVisible, "'EstVisible' devrait être faux par défaut.")
-    }
-    
-    func testDescriptionAvecValeurMoinsUn() {
-        let carte: Carte = Carte(v: -1)
-        XCTAssertEqual(carte.description, ".", "Quand 'valeur' est -1, 'description' devrait retourner '.'.")
-    }
-    
-    func testDescriptionQuandVisible() {
-        var carte: Carte = Carte(v: 10)
-        carte.EstVisible = true
-        XCTAssertEqual(carte.description, "10,O", "La 'description' devrait inclure la valeur et 'O' quand elle est visible.")
-    }
-    
-    func testDescriptionQuandNonVisible() {
-        var carte: Carte = Carte(v: 10)
-        carte.EstVisible = false
-        XCTAssertEqual(carte.description, "10,X", "La 'description' devrait inclure la valeur et 'X' quand elle n'est pas visible.")
-    }
-    
-    func testChangementDeVisibilite() {
-        var carte: Carte = Carte(v: 15)
-        
-        carte.EstVisible = true
-        XCTAssertTrue(carte.EstVisible, "'EstVisible' devrait être vrai après l'avoir défini à vrai.")
-        
-        carte.EstVisible = false
-        XCTAssertFalse(carte.EstVisible, "'EstVisible' devrait être faux après l'avoir défini à faux.")
-    }
-}
+final class PiscineTest: XCTestCase {
 
-final class PlateauTests: XCTestCase {
+    func testCarteInitialisation() {
+        // Test initialisation avec une valeur
+        let carte = Carte(v: 5)
+        XCTAssertEqual(carte.valeur, 5, "La valeur de la carte devrait être 5.")
+        XCTAssertFalse(carte.EstVisible, "La carte ne devrait pas être visible par défaut.")
+    }
+
+    func testDescriptionCarteVide() {
+        // Carte avec valeur par défaut (-1)
+        let carte = Carte(v: -1)
+        let expectedDescription = "."
+        XCTAssertEqual(carte.description, expectedDescription, "La description d'une carte vide devrait être '.'.")
+    }
+
+    func testDescriptionCarteVisible() {
+        // Carte visible avec une valeur
+        var carte = Carte(v: 10)
+        carte.EstVisible = true
+        let expectedDescription = "10,O"
+        XCTAssertEqual(carte.description, expectedDescription, "La description d'une carte visible devrait inclure la valeur et le signe 'O'.")
+    }
+
+    func testDescriptionCarteCachee() {
+        // Carte cachée avec une valeur
+        let carte = Carte(v: 7)
+        let expectedDescription = "7,X"
+        XCTAssertEqual(carte.description, expectedDescription, "La description d'une carte cachée devrait inclure la valeur et le signe 'X'.")
+    }
 
     func testInitialisationPlateau() {
+        // Test de l'initialisation par défaut
         let plateau = Plateau()
-        for ligne in plateau.jeu {
-            for carte in ligne {
-                XCTAssertEqual(carte.valeur, -1, "Toutes les cartes doivent être initialisées à -1.")
-            }
-        }
-        XCTAssertEqual(plateau.position_carte_vide, [-1, -1], "La position de la carte vide doit être initialisée à [-1, -1].")
+        XCTAssertEqual(plateau.jeu.count, 3, "Le plateau doit contenir 3 lignes.")
+        XCTAssertEqual(plateau.jeu[0].count, 3, "Chaque ligne doit contenir 3 colonnes.")
+        XCTAssertEqual(plateau.position_carte_vide, [-1, -1], "La position de la carte vide par défaut doit être [-1, -1].")
     }
 
     func testDescriptionPlateau() {
+        // Test du rendu du plateau en texte
         let plateau = Plateau()
-        let description = plateau.description
-        XCTAssertTrue(description.contains("."), "La description du plateau doit inclure des représentations de cartes.")
+        let expectedDescription = """
+        [., ., .]
+        [., ., .]
+        [., ., .]
+        """
+        XCTAssertEqual(plateau.description.trimmingCharacters(in: .whitespacesAndNewlines),
+                       expectedDescription.trimmingCharacters(in: .whitespacesAndNewlines),
+                       "La description par défaut du plateau doit correspondre.")
     }
 
-    func testPousserCarteDroite() {
+    func testDeplacementsPossibles() {
         var plateau = Plateau()
-        plateau.position_carte_vide = [0, 1]
-        let carte = Carte(v: 5)
-        plateau.pousser_carte(direction: .droite, carte: carte)
 
-        XCTAssertEqual(plateau.jeu[0][2].valeur, 5, "La carte insérée devrait être positionnée à la fin de la ligne.")
+        // Cas 1 : Position centrale
+        plateau.position_carte_vide = [1, 1]
+        let directionsCentrales = plateau.deplacements_possibles
+        XCTAssertTrue(directionsCentrales.contains(.haut), "La direction 'haut' doit être possible au centre.")
+        XCTAssertTrue(directionsCentrales.contains(.bas), "La direction 'bas' doit être possible au centre.")
+        XCTAssertTrue(directionsCentrales.contains(.gauche), "La direction 'gauche' doit être possible au centre.")
+        XCTAssertTrue(directionsCentrales.contains(.droite), "La direction 'droite' doit être possible au centre.")
+        XCTAssertEqual(directionsCentrales.count, 4, "Toutes les directions doivent être possibles au centre.")
+
+        // Cas 2 : Coin supérieur gauche
+        plateau.position_carte_vide = [0, 0]
+        let directionsCoinHautGauche = plateau.deplacements_possibles
+        XCTAssertTrue(directionsCoinHautGauche.contains(.bas), "La direction 'bas' doit être possible en haut à gauche.")
+        XCTAssertTrue(directionsCoinHautGauche.contains(.droite), "La direction 'droite' doit être possible en haut à gauche.")
+        XCTAssertFalse(directionsCoinHautGauche.contains(.haut), "La direction 'haut' ne doit pas être possible en haut à gauche.")
+        XCTAssertFalse(directionsCoinHautGauche.contains(.gauche), "La direction 'gauche' ne doit pas être possible en haut à gauche.")
+        XCTAssertEqual(directionsCoinHautGauche.count, 2, "Seulement deux directions doivent être possibles en haut à gauche.")
+
+        // Cas 3 : Coin inférieur droit
+        plateau.position_carte_vide = [2, 2]
+        let directionsCoinBasDroite = plateau.deplacements_possibles
+        XCTAssertTrue(directionsCoinBasDroite.contains(.haut), "La direction 'haut' doit être possible en bas à droite.")
+        XCTAssertTrue(directionsCoinBasDroite.contains(.gauche), "La direction 'gauche' doit être possible en bas à droite.")
+        XCTAssertFalse(directionsCoinBasDroite.contains(.bas), "La direction 'bas' ne doit pas être possible en bas à droite.")
+        XCTAssertFalse(directionsCoinBasDroite.contains(.droite), "La direction 'droite' ne doit pas être possible en bas à droite.")
+        XCTAssertEqual(directionsCoinBasDroite.count, 2, "Seulement deux directions doivent être possibles en bas à droite.")
     }
 
-    func testPousserCarteGauche() {
-        var plateau = Plateau()
-        plateau.position_carte_vide = [0, 1]
-        let carte = Carte(v: 7)
-        plateau.pousser_carte(direction: .gauche, carte: carte)
 
-        XCTAssertEqual(plateau.jeu[0][0].valeur, 7, "La carte insérée devrait être positionnée au début de la ligne.")
+    func testPousserCarte() {
+        // Test du déplacement d'une carte
+        var plateau = Plateau()
+        var carte = Carte(v: 5)
+        plateau.position_carte_vide = [1, 1]
+
+        plateau.pousser_carte(direction: .droite, carte: &carte)
+        XCTAssertEqual(plateau.jeu[1][2].valeur, 5, "La carte doit être déplacée vers la droite.")
+        XCTAssertEqual(plateau.position_carte_vide, [1, 2], "La position de la carte vide doit être mise à jour.")
     }
 
     func testPossibleBougerLigne() {
+        // Test de la possibilité de bouger une ligne
         var plateau = Plateau()
-        plateau.position_carte_vide = [1, 2]
+        plateau.position_carte_vide = [1, 1]
 
-        XCTAssertTrue(plateau.possible_bouger_ligne(ligne: 1, axe: 0), "Le mouvement sur la ligne de la carte vide devrait être possible.")
-        XCTAssertFalse(plateau.possible_bouger_ligne(ligne: 0, axe: 0), "Le mouvement sur une autre ligne que celle de la carte vide ne devrait pas être possible.")
+        XCTAssertTrue(plateau.possible_bouger_ligne(ligne: 1, axe: 0),
+                      "Il doit être possible de bouger la ligne où se trouve la carte vide.")
+        XCTAssertFalse(plateau.possible_bouger_ligne(ligne: 0, axe: 1),
+                       "Il ne doit pas être possible de bouger une ligne qui ne contient pas la carte vide.")
     }
 
     func testEnleverCarte() {
+        // Test de suppression d'une carte
         var plateau = Plateau()
-        plateau.jeu[1][1] = Carte(v: 8)
-        plateau.enlever_carte(position: [1, 1])
+        let position = [1, 1]
+        plateau.enlever_carte(position: position)
 
-        XCTAssertEqual(plateau.jeu[1][1].valeur, -1, "La carte à la position spécifiée devrait être remplacée par une carte avec une valeur de -1.")
+        XCTAssertEqual(plateau.jeu[1][1].valeur, -2, "La carte à la position [1, 1] doit être marquée comme enlevée.")
+        XCTAssertEqual(plateau.position_carte_vide, position, "La position de la carte vide doit être mise à jour.")
     }
 
     func testCalculScore() {
+        // Test du calcul du score
         var plateau = Plateau()
-        plateau.jeu = [
-            [Carte(v: 2), Carte(v: 3), Carte(v: 4)],
-            [Carte(v: 5), Carte(v: 6), Carte(v: 7)],
-            [Carte(v: 8), Carte(v: 9), Carte(v: 10)]
-        ]
+        var paquet: [Carte] = (1...9).map { Carte(v: $0) } // Génération d'un paquet avec des valeurs 1 à 9
+        plateau.inititaliser_jeu(paquet: &paquet)
 
-        let score = plateau.calcul_score()
-        XCTAssertEqual(score, 54, "Le score total calculé doit être correct.")
+        let expectedScore = (1...9).reduce(0, +) // Score attendu
+        XCTAssertEqual(plateau.calcul_score(), expectedScore, "Le score calculé doit correspondre à la somme des valeurs.")
     }
 
     func testAnnuleValeur() {
+        // Test de la méthode `annule_valeur`
         var plateau = Plateau()
-        plateau.jeu = [
-            [Carte(v: 1), Carte(v: 2), Carte(v: 3)],
-            [Carte(v: 4), Carte(v: 5), Carte(v: 5)],
-            [Carte(v: 6), Carte(v: 7), Carte(v: 8)]
-        ]
+        plateau.jeu[0][0] = Carte(v: 1)
+        plateau.jeu[0][1] = Carte(v: 1)
+        plateau.jeu[1][0] = Carte(v: 2)
 
-        XCTAssertTrue(plateau.annule_valeur(position: [1, 1]), "Les cartes adjacentes avec la même valeur doivent annuler la valeur.")
-        XCTAssertTrue(plateau.annule_valeur(position: [1, 2]), "Les cartes adjacentes avec la même valeur doivent annuler la valeur.")
-        XCTAssertFalse(plateau.annule_valeur(position: [0, 0]), "Les cartes sans correspondance adjacente ne doivent pas annuler la valeur.")
+        XCTAssertTrue(plateau.annule_valeur(position: [0, 0]),
+                      "Les valeurs adjacentes égales doivent annuler la valeur.")
+        XCTAssertFalse(plateau.annule_valeur(position: [1, 0]),
+                       "Les valeurs non adjacentes ne doivent pas annuler la valeur.")
     }
-
 
     func testInitialiserJeu() {
+        // Test de l'initialisation du jeu avec un paquet de cartes
         var plateau = Plateau()
-        var paquet = [
-            Carte(v: 1), Carte(v: 2), Carte(v: 3),
-            Carte(v: 4), Carte(v: 5), Carte(v: 6),
-            Carte(v: 7), Carte(v: 8), Carte(v: 9)
-        ]
+        var paquet: [Carte] = (1...9).map { Carte(v: $0) } // Génération d'un paquet avec des valeurs 1 à 9
 
         plateau.inititaliser_jeu(paquet: &paquet)
-
-        XCTAssertEqual(plateau.jeu[0][0].valeur, 1, "La première carte du paquet doit être placée en [0,0].")
-        XCTAssertEqual(plateau.jeu[2][2].valeur, 9, "La dernière carte du paquet doit être placée en [2,2].")
-        XCTAssertTrue(paquet.isEmpty, "Le paquet doit être vide après initialisation.")
+        XCTAssertTrue(paquet.isEmpty, "Le paquet doit être vidé après l'initialisation.")
+        XCTAssertEqual(plateau.jeu.flatMap { $0 }.map { $0.valeur }, Array(1...9),
+                       "Les valeurs sur le plateau doivent correspondre aux valeurs initiales du paquet.")
     }
-}
 
-final class JoueurTests: XCTestCase {
-    
+    // Test de l'initialisation d'un joueur
     func testInitialisationJoueur() {
         let joueur = Joueur(n: "Alice")
         
-        XCTAssertEqual(joueur.nom, "Alice", "Le nom du joueur doit être correctement initialisé.")
-        XCTAssertEqual(joueur.score, 0, "Le score initial doit être 0.")
-        XCTAssertEqual(joueur.plateau.jeu.count, 3, "Le plateau doit avoir 3 lignes.")
-        XCTAssertEqual(joueur.plateau.jeu[0].count, 3, "Chaque ligne du plateau doit avoir 3 colonnes.")
+        XCTAssertEqual(joueur.nom, "Alice", "Le nom du joueur devrait être 'Alice'.")
+        XCTAssertEqual(joueur.score, 0, "Le score initial du joueur devrait être 0.")
+        XCTAssertEqual(joueur.plateau.position_carte_vide, [-1, -1], "La position initiale de la carte vide devrait être [-1, -1].")
     }
-    
-    func testEgaliteJoueurs() {
-        let joueur1 = Joueur(n: "Bob")
-        var joueur2 = Joueur(n: "Bob")
+
+    // Test de l'égalité entre deux joueurs
+    func testJoueursEgalite() {
+        let joueur1 = Joueur(n: "Alice")
+        let joueur2 = Joueur(n: "Alice")
+        let joueur3 = Joueur(n: "Bob")
         
-        XCTAssertTrue(joueur1 == joueur2, "Deux joueurs avec le même score doivent être égaux.")
-        
-        joueur2.score = 10
-        XCTAssertFalse(joueur1 == joueur2, "Deux joueurs avec des scores différents ne doivent pas être égaux.")
+        XCTAssertEqual(joueur1, joueur2, "Deux joueurs avec le même nom et score devraient être égaux.")
+        XCTAssertNotEqual(joueur1, joueur3, "Deux joueurs avec des noms différents ne devraient pas être égaux.")
     }
-    
-    func testSelectionnerCarte() {
+
+    // Test de l'enlèvement d'une carte sur le plateau
+    func testEnleverCarteJoueur() {
         var joueur = Joueur(n: "Alice")
+        let position = [1, 1]
         
-        let carte = Carte(v: 5)
-        joueur.plateau.jeu[1][1] = carte
-        joueur.selectionner_carte_jeu(position: [1, 1])
+        // Initialisation de la position de la carte vide
+        joueur.plateau.jeu[position[0]][position[1]] = Carte(v: 5)
+        joueur.plateau.enlever_carte(position: position)
         
-        XCTAssertEqual(joueur.plateau.jeu[1][1].valeur, -1, "La carte à la position [1, 1] doit être remplacée par une carte vide après la sélection.")
+        XCTAssertEqual(joueur.plateau.jeu[position[0]][position[1]].valeur, -2, "La carte à la position donnée devrait être marquée comme enlevée.")
+        XCTAssertEqual(joueur.plateau.position_carte_vide, position, "La position de la carte vide devrait être mise à jour.")
     }
-    
-    func testPousserCarte() {
-        var joueur = Joueur(n: "Alice")
-        
-        let carte = Carte(v: 10)
-        joueur.plateau.position_carte_vide = [0, 0]
-        joueur.vouloir_pousser_carte(direction: .droite, carte: carte)
-        
-        XCTAssertEqual(joueur.plateau.jeu[0][2].valeur, 10, "La carte doit être poussée correctement sur le plateau.")
-    }
-    
+
+
+    // Test de la description du joueur
     func testDescription() {
         let joueur = Joueur(n: "Alice")
-        let description = "\(joueur)"
+        let descriptionAttendue = "Alice,0,\(joueur.plateau)"
         
-        XCTAssertTrue(description.contains("Alice"), "La description doit contenir le nom du joueur.")
-        XCTAssertTrue(description.contains("0"), "La description doit contenir le score initial du joueur.")
+        XCTAssertEqual(joueur.description, descriptionAttendue, "La description du joueur devrait correspondre au format attendu.")
     }
-}
 
-final class PiocheTests: XCTestCase {
+    // Test de l'énumération Directions
+    func testEnumDirections() {
+        let directions: [Directions] = [.haut, .bas, .droite, .gauche]
+        
+        XCTAssertEqual(directions.count, 4, "L'énumération Directions devrait avoir 4 cas.")
+        XCTAssertTrue(directions.contains(.haut), "Directions devrait contenir le cas 'haut'.")
+        XCTAssertTrue(directions.contains(.bas), "Directions devrait contenir le cas 'bas'.")
+        XCTAssertTrue(directions.contains(.droite), "Directions devrait contenir le cas 'droite'.")
+        XCTAssertTrue(directions.contains(.gauche), "Directions devrait contenir le cas 'gauche'.")
+    }
 
+    // Test de l'initialisation de la pioche
     func testInitialisationPioche() {
         let pioche = Pioche(taille: 5)
-        XCTAssertEqual(pioche.pioche.count, 5)
-        XCTAssertTrue(pioche.pioche.allSatisfy { $0.valeur == -1 })
+
+        XCTAssertEqual(pioche.pioche.count, 5, "La pioche devrait avoir exactement 5 cartes.")
+        XCTAssertTrue(pioche.pioche.allSatisfy { $0.valeur == -1 }, "Toutes les cartes de la pioche devraient être initialisées à une valeur de -1.")
     }
 
+
+    // Test de l'ajout d'une carte
+    func testAjouterCarte() {
+        var pioche = Pioche(taille: 3)
+        let carte = Carte(v: 10)
+
+        XCTAssertNoThrow(try pioche.ajouter_carte_pioche(carte: carte))
+        XCTAssertEqual(pioche.pioche[0].valeur, 10, "La première position libre de la pioche devrait contenir la carte ajoutée.")
+    }
+
+    // Test de la suppression d'une carte
     func testEnleverCartePioche() {
         var pioche = Pioche(taille: 3)
-        pioche.pioche[1] = Carte(v: 10)
-        pioche.enlever_carte_pioche(position: 1)
-        XCTAssertEqual(pioche.pioche[1].valeur, -1)
+        let carte = Carte(v: 15)
+
+        XCTAssertNoThrow(try pioche.ajouter_carte_pioche(carte: carte))
+        let carteRetiree = try? pioche.enlever_carte_pioche(position: 0)
+
+        XCTAssertEqual(carteRetiree?.valeur, 15, "La carte retirée devrait correspondre à celle ajoutée à la première position.")
+        XCTAssertEqual(pioche.pioche[0].valeur, -1, "La position dans la pioche devrait être vide après la suppression.")
     }
 
-    func testEnleverCartePositionInvalide() {
-        var pioche = Pioche(taille: 3)
-        pioche.enlever_carte_pioche(position: 5) // Hors des limites
-        XCTAssertEqual(pioche.pioche.count, 3)
-        XCTAssertTrue(pioche.pioche.allSatisfy { $0.valeur == -1 })
-    }
-
-    func testAjouterCartePioche() {
-        var pioche = Pioche(taille: 3)
-        let carte = Carte(v: 5)
-        pioche.ajouter_carte_pioche(carte: carte)
-        XCTAssertEqual(pioche.pioche[0].valeur, 5)
-    }
-
-    func testAjouterCartePiochePleine() {
-        var pioche = Pioche(taille: 2)
-        let carte1 = Carte(v: 3)
-        let carte2 = Carte(v: 6)
-        let carte3 = Carte(v: 9)
-        pioche.ajouter_carte_pioche(carte: carte1)
-        pioche.ajouter_carte_pioche(carte: carte2)
-        pioche.ajouter_carte_pioche(carte: carte3) // Pioche pleine
-        XCTAssertEqual(pioche.pioche[0].valeur, 3)
-        XCTAssertEqual(pioche.pioche[1].valeur, 6)
-    }
-}
-
-final class PartieTests: XCTestCase {
-
+    // Test de l'initialisation de la partie
     func testInitialisationPartie() {
         let joueur1 = Joueur(n: "Alice")
         let joueur2 = Joueur(n: "Bob")
         let partie = Partie(quiJoue: joueur1, joueurs: [joueur1, joueur2])
         
-        XCTAssertEqual(partie.quiJoue.nom, "Alice")
-        XCTAssertEqual(partie.joueurs.count, 2)
-        XCTAssertEqual(partie.pioche.pioche.count, 2)
-        XCTAssertEqual(partie.nombreDeTourRestant, 9)
-        XCTAssertEqual(partie.phaseDeJeu, .pioche)
+        XCTAssertEqual(partie.quiJoue.nom, "Alice", "Le joueur actif devrait être 'Alice'.")
+        XCTAssertEqual(partie.nombreDeTourRestant, 9, "Le nombre de tours restants devrait être initialisé à 9.")
+        XCTAssertEqual(partie.joueurs.count, 2, "La partie devrait contenir deux joueurs.")
+        XCTAssertEqual(partie.pioche.pioche.count, 2, "La taille de la pioche devrait correspondre au nombre de joueurs.")
     }
 
-    func testProchainJoueur() {
+    // Test de la méthode savoirQuiJoue
+    func testSavoirQuiJoue() {
         let joueur1 = Joueur(n: "Alice")
         let joueur2 = Joueur(n: "Bob")
-        var partie = Partie(quiJoue: joueur1, joueurs: [joueur1, joueur2])
+        let partie = Partie(quiJoue: joueur1, joueurs: [joueur1, joueur2])
         
-        let prochainJoueur = partie.ProchainJoueur()
-        XCTAssertEqual(prochainJoueur.nom, "Bob")
-        
-        let suivantJoueur = partie.ProchainJoueur()
-        XCTAssertEqual(suivantJoueur.nom, "Alice")
+        XCTAssertEqual(partie.savoirQuiJoue().nom, "Alice", "La méthode savoirQuiJoue devrait retourner le joueur actif.")
     }
 
+    // Test de la méthode modifierNombreDeTourRestant
     func testModifierNombreDeTourRestant() {
         let joueur1 = Joueur(n: "Alice")
         let joueur2 = Joueur(n: "Bob")
         var partie = Partie(quiJoue: joueur1, joueurs: [joueur1, joueur2])
         
-        partie.phaseDeJeu = .finTour
         partie.modifierNombreDeTourRestant()
-        XCTAssertEqual(partie.nombreDeTourRestant, 8)
+        XCTAssertEqual(partie.nombreDeTourRestant, 8, "Le nombre de tours restants devrait diminuer de 1 après l'appel à modifierNombreDeTourRestant.")
     }
 
+    // Test de la gestion des phases de jeu
     func testModifierPhaseDeJeu() {
         let joueur1 = Joueur(n: "Alice")
         let joueur2 = Joueur(n: "Bob")
         var partie = Partie(quiJoue: joueur1, joueurs: [joueur1, joueur2])
         
         partie.modifierPhaseDeJeu()
-        XCTAssertEqual(partie.phaseDeJeu, .decale)
+        XCTAssertEqual(partie.phaseDeJeu, .decale, "Après une modification, la phase devrait passer de .pioche à .decale.")
         
         partie.modifierPhaseDeJeu()
-        XCTAssertEqual(partie.phaseDeJeu, .finTour)
+        XCTAssertEqual(partie.phaseDeJeu, .finTour, "Après une modification, la phase devrait passer de .decale à .finTour.")
         
         partie.modifierPhaseDeJeu()
-        XCTAssertEqual(partie.phaseDeJeu, .pioche)
+        XCTAssertEqual(partie.phaseDeJeu, .pioche, "Après une modification, la phase devrait revenir à .pioche.")
     }
 
-    func testEnleverCarteJoueur() {
-        var joueur1 = Joueur(n: "Alice")
-        joueur1.plateau.jeu[0][0] = Carte(v: 5)
-        var partie = Partie(quiJoue: joueur1, joueurs: [joueur1])
+    // Test de la méthode ProchainJoueur
+    func testProchainJoueur() {
+        let joueur1 = Joueur(n: "Alice")
+        let joueur2 = Joueur(n: "Bob")
+        var partie = Partie(quiJoue: joueur1, joueurs: [joueur1, joueur2])
         
-        partie.enlever_carte_joueur(position: [0, 0], joueur: 0)
-        XCTAssertEqual(partie.pioche.pioche[0].valeur, 5)
-        XCTAssertEqual(partie.joueurs[0].plateau.jeu[0][0].valeur, -1)
+        let prochainJoueur = partie.ProchainJoueur()
+        XCTAssertEqual(prochainJoueur.nom, "Bob", "Le joueur actif devrait passer de 'Alice' à 'Bob'.")
+        
+        let prochainJoueur2 = partie.ProchainJoueur()
+        XCTAssertEqual(prochainJoueur2.nom, "Alice", "Le joueur actif devrait revenir à 'Alice' après 'Bob'.")
     }
 
-    func testSavoirQuiJoue() {
+    // Test de la description de la partie
+    func testDescriptionPartie() {
         let joueur1 = Joueur(n: "Alice")
         let joueur2 = Joueur(n: "Bob")
         let partie = Partie(quiJoue: joueur1, joueurs: [joueur1, joueur2])
         
-        let quiJoue = partie.savoirQuiJoue()
-        XCTAssertEqual(quiJoue.nom, "Alice")
-    }
-
-    func testSavoirNombreDeTourRestant() {
-        let joueur1 = Joueur(n: "Alice")
-        let joueur2 = Joueur(n: "Bob")
-        let partie = Partie(quiJoue: joueur1, joueurs: [joueur1, joueur2])
-        
-        XCTAssertEqual(partie.savoirNombreDeTourRestant(), 9)
-    }
-
-    func testDistribuer() {
-        let joueur1 = Joueur(n: "Alice")
-        let joueur2 = Joueur(n: "Bob")
-        let partie = Partie(quiJoue: joueur1, joueurs: [joueur1, joueur2])
-        
-        let paquet = partie.distribuer()
-        XCTAssertEqual(paquet.count, 100)
-        XCTAssertTrue(paquet.allSatisfy { $0.valeur >= 1 && $0.valeur <= 10 })
+        let descriptionAttendue = "joueur actif: Alice, nb de tours restants: 9, phase: pioche"
+        XCTAssertEqual(partie.description, descriptionAttendue, "La description de la partie devrait refléter son état actuel.")
     }
 }

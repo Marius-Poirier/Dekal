@@ -1,6 +1,6 @@
 public struct Partie : PPartie,CustomStringConvertible{
     public var quiJoue: Joueur
-    public var nombreDeTourRestant: Int = 9
+    public var nombreDeTourRestant: Int = 16
     var phaseDeJeu: PhaseDeJeu = PhaseDeJeu.pioche
     public var joueurs : [Joueur]
     public var pioche : Pioche 
@@ -26,19 +26,6 @@ public struct Partie : PPartie,CustomStringConvertible{
         nombreDeTourRestant -= 1
     }
 
-    //Sert a rien?
-    public mutating func modifierPhaseDeJeu() {
-        switch phaseDeJeu {
-        case .pioche:
-            phaseDeJeu = .decale
-        case .decale:
-            phaseDeJeu = .finTour
-        case .finTour:
-            phaseDeJeu = .pioche
-        }
-    }
-
-
     public func savoirQuiJoue() -> Joueur {
         return quiJoue
     }
@@ -47,7 +34,6 @@ public struct Partie : PPartie,CustomStringConvertible{
         return nombreDeTourRestant
     }
 
-    //Sert a rient?
     public func distribuer() -> [Carte]{
         var paquet_carte: [Carte] = []
         for _ in 1...10{

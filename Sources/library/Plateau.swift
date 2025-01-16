@@ -1,5 +1,5 @@
 public struct Plateau: PPlateau,CustomStringConvertible{
-    public var jeu : [[Carte]] = Array(repeating: Array(repeating: Carte(v: -1), count: 3), count: 3)
+    public var jeu : [[Carte]] = Array(repeating: Array(repeating: Carte(v: -1), count: 4), count: 4)
     public var position_carte_vide: [Int] = [-1,-1] //tableau de 2 termes le premier est la ligne, le deuxieme la collonne 
     
     public var description: String {
@@ -137,8 +137,8 @@ public struct Plateau: PPlateau,CustomStringConvertible{
 
 
     public mutating func inititaliser_jeu(paquet: inout [Carte]){
-        for j: Int in 0...2{
-            for i: Int in 0...2{
+        for j: Int in 0...3{
+            for i: Int in 0...3{
                 jeu[j][i] = paquet[0]
                 paquet.removeFirst() 
             }

@@ -7,8 +7,8 @@ func main(){
 
     //On demande le nombre de joueur
     while true{
-        print("entrez le nombre de joueur (minimum 2):",terminator: "" )
-        if let input: String = readLine(), let valeur: Int = Int(input), valeur >= 2 {//On verifie que l'entrée
+        print("entrez le nombre de joueur (minimum 2, maximum 4):",terminator: "" )
+        if let input: String = readLine(), let valeur: Int = Int(input), valeur >= 2 && valeur <= 4{//On verifie que l'entrée
         //ecrite est bien un entier >=2 non nil
             nombreJoueurs = valeur
             break

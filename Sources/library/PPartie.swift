@@ -21,9 +21,6 @@ protocol PPartie {
     //Modifie le nombre de tour restant avant la fin de la partie
     mutating func modifierNombreDeTourRestant()
 
-    //Modifie la phase du jeu
-    mutating func modifierPhaseDeJeu()
-
     //Enleve une carte d'un joueur pour la placer dans la pioche
     mutating func enlever_carte_joueur(position:[Int], joueur:Int)
 }

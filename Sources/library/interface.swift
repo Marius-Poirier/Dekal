@@ -142,24 +142,25 @@ public func PremierTour(partie: inout Partie) -> Joueur {
     var joueurPremier: Joueur = partie.joueurs[0]
     var cartePlusFaible: Int = 11 
 
-    for joueur in partie.joueurs {
+    for j: Int in 0..<partie.joueurs.count {
         var colonne: Int = -1
         var ligne: Int = -1
 
         // Obtenir une colonne valide
-        while colonne < 0 || colonne >= joueur.plateau.jeu.count {
+        while colonne < 0 || colonne >= partie.joueurs[j].plateau.jeu.count {
             print("Entrez le numéro de la colonne : ", terminator: "")
-            if let colonne: String = readLine(), let valeur: Int = Int(colonne), valeur >= 0 && valeur < joueur.plateau.jeu.count {
-                colonne = valeur
+            if let input1: String = readLine(), let valeur: Int = Int(input1), 
+                valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {                
+                    colonne = valeur
             } else {
                 print("Entrée invalide. Veuillez entrer un nombre valide pour la colonne.")
             }
         }
 
         // Obtenir une ligne valide
-        while ligne < 0 || ligne >= joueur.plateau.jeu[0].count {
+        while ligne < 0 || ligne >= partie.joueurs[j].plateau.jeu[0].count {
             print("Entrez le numéro de la ligne : ", terminator: "")
-            if let input2: String = readLine(), let valeur: Int = Int(input2), valeur >= 0 && valeur < joueur.plateau.jeu[colonne].count {
+            if let input2: String = readLine(), let valeur: Int = Int(input2), valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu[colonne].count {
                 ligne = valeur
             } else {
                 print("Entrée invalide. Veuillez entrer un nombre valide pour la ligne.")
@@ -167,12 +168,12 @@ public func PremierTour(partie: inout Partie) -> Joueur {
         }
 
         // Calcul de la carte la plus faible
-        let carte = joueur.plateau.jeu[ligne][colonne]
+        let carte = partie.joueurs[j].plateau.jeu[ligne][colonne]
         if carte.valeur < cartePlusFaible {
             cartePlusFaible = carte.valeur
-            joueurPremier = joueur
+            joueurPremier = partie.joueurs[j]
         }
-        partie.enlever_carte_joueur(position:[ligne,colonne], joueur:joueur)
+        partie.enlever_carte_joueur(position:[ligne,colonne], joueur:j)
         partie.modifierPhaseDeJeu()
     }
     return joueurPremier
@@ -184,8 +185,8 @@ public func phase_dekal2(partie: inout Partie){
     //On passe au joueur suivant
     //On appelle la fonction prochain joueur
     //On rapelle phase_dekal2
-    let joueur1=partie.savoirQuiJoue()
-    var joueur = quiJoue
+    let joueur1: Joueur=partie.savoirQuiJoue()
+    var joueur: Joueur = partie.quiJoue
     for j: Int in 0..<partie.joueurs.count{
         if joueur == partie.joueurs[j]{
             print("pioche: ","\n")
@@ -242,7 +243,7 @@ public func phase_dekal2(partie: inout Partie){
     if partie.quiJoue==joueur{
         return 
     }else{
-        phase_dekal2(partie)
+        phase_dekal2(partie: &partie)
     }
     
 }

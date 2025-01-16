@@ -8,9 +8,6 @@ protocol PPlateau{
     //postcondition: la carte insérée doit être face visible
     mutating func pousser_carte(direction: Directions, carte:inout Carte)
 
-    //renvoie true si on peut bouger la ligne, false sinon
-    func possible_bouger_ligne(ligne: Int, axe: Int) -> Bool
-
     //enlève une carte du jeu et la met dans la pioche
     //précondition: le jeu contient pas d'emplacement vide, la pioche contient au moins 1 emplacement vide
     //postcondition: le jeu contient un emplacement vide

@@ -85,21 +85,6 @@ public struct Plateau: PPlateau,CustomStringConvertible{
         }
     }
 
-
-
-    //axe sert a savoir si c'est une ligne ou une collone
-    // 0 = ligne, 1 = colonne
-    public func possible_bouger_ligne(ligne: Int, axe: Int) -> Bool {
-        if axe == 0 && ligne == position_carte_vide[0]{
-            return true
-        }
-        if axe == 1 && ligne == position_carte_vide[1]{
-            return true
-        } 
-        else{
-            return false
-        }
-    }
     public mutating func enlever_carte(position:[Int]){
         position_carte_vide = position
         jeu[position[0]][position[1]] = Carte(v: -2)    

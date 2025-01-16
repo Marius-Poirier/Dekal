@@ -17,29 +17,9 @@ public struct Partie : PPartie,CustomStringConvertible{
         self.indice_premier = 0
     }
 
-    public func sontEgal(joueur1: Joueur, joueur2: Joueur) -> Bool {
-        return joueur1 == joueur2 // Comparaison entre les joueurs
-    }
-
     public mutating func enlever_carte_joueur(position:[Int], joueur:Int){
         pioche.ajouter_carte_pioche(carte:joueurs[joueur].plateau.jeu[position[0]][position[1]])
         joueurs[joueur].plateau.enlever_carte(position: position)
-    }
-
-    public mutating func ProchainJoueur() -> Joueur {
-        var i: Int = 0
-        // On cherche l'indice du joueur actuel
-        while i < joueurs.count && !sontEgal(joueur1: joueurs[i], joueur2: quiJoue) {
-            i += 1
-        }
-
-        // On passe au joueur suivant
-        if i == joueurs.count - 1 {
-            quiJoue = joueurs[0]
-        } else {
-            quiJoue = joueurs[i + 1]
-        }
-        return quiJoue
     }
 
     public mutating func modifierNombreDeTourRestant() {

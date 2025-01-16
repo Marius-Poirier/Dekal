@@ -34,38 +34,47 @@ public func phase_pioche(partie: inout Partie) {
         print(partie.joueurs[j].nom,"\n")
         afficherPioche(piocheJeu: partie.pioche)
         print("\n")
-        print(partie.joueurs[j].plateau.jeu)
         afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
-        // Obtenir une colonne valide
-        var colonne: Int = -1
-        var colonneValide: Bool = false
-        while !colonneValide {
-            print("Entrez le nombre de la colonne (entre 0 et \(partie.joueurs[j].plateau.jeu.count - 1)): ", terminator: "")
-            if let input1: String = readLine(), let valeur: Int = Int(input1), 
-               valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count { //Verification que le nombre de colonne est coherent 
-                colonne = valeur
-                colonneValide = true
-            } else {
-                print("Entrée invalide. Veuillez entrer un nombre valide pour la colonne.")
-            }
-        }
-        
-        // Obtenir une ligne valide
+        var carteValide: Bool = false
         var ligne: Int = -1
-        var ligneValide: Bool = false
-        while !ligneValide {
-            print("Entrez le nombre de la ligne (entre 0 et \(partie.joueurs[j].plateau.jeu.count - 1)): ", terminator: "")
-            if let input2: String = readLine(), let valeur: Int = Int(input2), 
-               valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {//Verification que le nombre de ligne est coherent
-                ligne = valeur
-                ligneValide = true
-            } else {
-                print("Entrée invalide. Veuillez entrer un nombre valide pour la ligne.")
+        var colonne: Int = -1
+        while !carteValide {
+            // Obtenir une colonne valide
+            var colonneValide: Bool = false
+            while !colonneValide {
+                print("Entrez le nombre de la colonne (entre 0 et \(partie.joueurs[j].plateau.jeu.count - 1)): ", terminator: "")
+                if let input1: String = readLine(), let valeur: Int = Int(input1), 
+                valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {
+                    colonne = valeur
+                    colonneValide = true
+                } else {
+                    print("Entrée invalide. Veuillez entrer un nombre valide pour la colonne.")
+                }
+            }
+            
+            // Obtenir une ligne valide
+            var ligneValide: Bool = false
+            while !ligneValide {
+                print("Entrez le nombre de la ligne (entre 0 et \(partie.joueurs[j].plateau.jeu.count - 1)): ", terminator: "")
+                if let input2: String = readLine(), let valeur: Int = Int(input2), 
+                valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {
+                    ligne = valeur
+                    ligneValide = true
+                } else {
+                    print("Entrée invalide. Veuillez entrer un nombre valide pour la ligne.")
+                }
+            }
+            if !partie.joueurs[j].plateau.jeu[ligne][colonne].EstVisible {
+                carteValide = true
+            }
+            else{
+                print("La carte séléctionnée est déjà retournée")
+                colonneValide = false
+                ligneValide = false 
             }
         }
-        
         // Appeler la méthode de sélection avec des positions valides
-        partie.enlever_carte_joueur(position:[ligne,colonne], joueur:j)
+        partie.enlever_carte_joueur(position: [ligne,colonne], joueur: j)
         partie.modifierPhaseDeJeu()
     }
 }

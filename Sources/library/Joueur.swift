@@ -23,10 +23,12 @@ public struct Joueur: Pjoueur, Equatable,CustomStringConvertible{
         return lhs.score == rhs.score && lhs.nom == rhs.nom
     }
 
+    //Sert a rien?
     public mutating func selectionner_carte_jeu(position:[Int]) {
         plateau.enlever_carte(position:position)
     }
 
+    //Sert a rien?
     mutating func vouloir_pousser_carte(direction: Directions, carte:inout Carte) {
         plateau.pousser_carte(direction: direction, carte: &carte)
     }

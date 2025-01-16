@@ -16,13 +16,12 @@ Le jeu se termine lorsque toutes les cartes ont été révélées et jouées, et
 
 ## Pré-requis
 
-- un enviroenment swift fonctionel
+- un environement swift fonctionel
 - des amis avec qui jouer (de 2 a 4 joueurs)
-
 
 ## Démarrage
 
-Lancer le programme depuis le répertoire du jeu à l'aide de la commande ``swift run`
+Lancer le programme depuis le répertoire du jeu à l'aide de la commande `swift run`
 
 ## Fabriqué avec
 

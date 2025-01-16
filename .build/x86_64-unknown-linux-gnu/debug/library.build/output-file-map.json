@@ -1,0 +1,71 @@
+{
+  "": {
+    "swift-dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/master.swiftdeps"
+  },
+  "/home/ubuntu/projetpiscine/Sources/library/Carte.swift": {
+    "dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.d",
+    "object": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.swift.o",
+    "swiftmodule": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte~partial.swiftmodule",
+    "swift-dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.swiftdeps"
+  },
+  "/home/ubuntu/projetpiscine/Sources/library/Joueur.swift": {
+    "dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.d",
+    "object": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.swift.o",
+    "swiftmodule": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur~partial.swiftmodule",
+    "swift-dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.swiftdeps"
+  },
+  "/home/ubuntu/projetpiscine/Sources/library/PCarte.swift": {
+    "dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.d",
+    "object": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.swift.o",
+    "swiftmodule": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte~partial.swiftmodule",
+    "swift-dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.swiftdeps"
+  },
+  "/home/ubuntu/projetpiscine/Sources/library/PJoueur.swift": {
+    "dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.d",
+    "object": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.swift.o",
+    "swiftmodule": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur~partial.swiftmodule",
+    "swift-dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.swiftdeps"
+  },
+  "/home/ubuntu/projetpiscine/Sources/library/PPartie.swift": {
+    "dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.d",
+    "object": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.swift.o",
+    "swiftmodule": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie~partial.swiftmodule",
+    "swift-dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.swiftdeps"
+  },
+  "/home/ubuntu/projetpiscine/Sources/library/PPioche.swift": {
+    "dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.d",
+    "object": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.swift.o",
+    "swiftmodule": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche~partial.swiftmodule",
+    "swift-dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.swiftdeps"
+  },
+  "/home/ubuntu/projetpiscine/Sources/library/PPlateau.swift": {
+    "dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.d",
+    "object": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.swift.o",
+    "swiftmodule": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau~partial.swiftmodule",
+    "swift-dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.swiftdeps"
+  },
+  "/home/ubuntu/projetpiscine/Sources/library/Partie.swift": {
+    "dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.d",
+    "object": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.swift.o",
+    "swiftmodule": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie~partial.swiftmodule",
+    "swift-dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.swiftdeps"
+  },
+  "/home/ubuntu/projetpiscine/Sources/library/Pioche.swift": {
+    "dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.d",
+    "object": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.swift.o",
+    "swiftmodule": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche~partial.swiftmodule",
+    "swift-dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.swiftdeps"
+  },
+  "/home/ubuntu/projetpiscine/Sources/library/Plateau.swift": {
+    "dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.d",
+    "object": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.swift.o",
+    "swiftmodule": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau~partial.swiftmodule",
+    "swift-dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.swiftdeps"
+  },
+  "/home/ubuntu/projetpiscine/Sources/library/interface.swift": {
+    "dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.d",
+    "object": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.swift.o",
+    "swiftmodule": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface~partial.swiftmodule",
+    "swift-dependencies": "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.swiftdeps"
+  }
+}

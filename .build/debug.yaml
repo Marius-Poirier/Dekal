@@ -1,0 +1,212 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "PackageStructure": ["<PackageStructure>"]
+  "library-x86_64-unknown-linux-gnu-debug.module": ["<library-x86_64-unknown-linux-gnu-debug.module>"]
+  "main": ["<library-x86_64-unknown-linux-gnu-debug.module>","<projetpiscine-x86_64-unknown-linux-gnu-debug.exe>","<projetpiscine-x86_64-unknown-linux-gnu-debug.module>"]
+  "projetpiscine-x86_64-unknown-linux-gnu-debug.exe": ["<projetpiscine-x86_64-unknown-linux-gnu-debug.exe>"]
+  "projetpiscine-x86_64-unknown-linux-gnu-debug.module": ["<projetpiscine-x86_64-unknown-linux-gnu-debug.module>"]
+  "projetpiscinePackageDiscoveredTests-x86_64-unknown-linux-gnu-debug.module": ["<projetpiscinePackageDiscoveredTests-x86_64-unknown-linux-gnu-debug.module>"]
+  "projetpiscinePackageTests-x86_64-unknown-linux-gnu-debug.module": ["<projetpiscinePackageTests-x86_64-unknown-linux-gnu-debug.module>"]
+  "projetpiscinePackageTests-x86_64-unknown-linux-gnu-debug.test": ["<projetpiscinePackageTests-x86_64-unknown-linux-gnu-debug.test>"]
+  "projetpiscineTests-x86_64-unknown-linux-gnu-debug.module": ["<projetpiscineTests-x86_64-unknown-linux-gnu-debug.module>"]
+  "test": ["<library-x86_64-unknown-linux-gnu-debug.module>","<projetpiscine-x86_64-unknown-linux-gnu-debug.exe>","<projetpiscine-x86_64-unknown-linux-gnu-debug.module>","<projetpiscinePackageTests-x86_64-unknown-linux-gnu-debug.test>","<projetpiscineTests-x86_64-unknown-linux-gnu-debug.module>"]
+default: "main"
+nodes:
+  "/home/ubuntu/projetpiscine/Sources/library/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/home/ubuntu/projetpiscine/Sources/projetpiscine/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/home/ubuntu/projetpiscine/Tests/projetpiscineTests/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+commands:
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/library.swiftmodule.o":
+    tool: shell
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/library.swiftmodule"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/library.swiftmodule.o"]
+    description: "Wrapping AST for library for debugging"
+    args: ["/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc","-modulewrap","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/library.swiftmodule","-o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/library.swiftmodule.o","-target","x86_64-unknown-linux-gnu"]
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/home/ubuntu/projetpiscine/Sources/library/Affichage.swift","/home/ubuntu/projetpiscine/Sources/library/Carte.swift","/home/ubuntu/projetpiscine/Sources/library/Joueur.swift","/home/ubuntu/projetpiscine/Sources/library/PCarte.swift","/home/ubuntu/projetpiscine/Sources/library/PJoueur.swift","/home/ubuntu/projetpiscine/Sources/library/PPartie.swift","/home/ubuntu/projetpiscine/Sources/library/PPioche.swift","/home/ubuntu/projetpiscine/Sources/library/PPlateau.swift","/home/ubuntu/projetpiscine/Sources/library/Partie.swift","/home/ubuntu/projetpiscine/Sources/library/Pioche.swift","/home/ubuntu/projetpiscine/Sources/library/Plateau.swift","/home/ubuntu/projetpiscine/Sources/library/interface.swift"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/sources"]
+    description: "Write auxiliary file /home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/sources"
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/projetpiscine.swiftmodule.o":
+    tool: shell
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscine.swiftmodule"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/projetpiscine.swiftmodule.o"]
+    description: "Wrapping AST for projetpiscine for debugging"
+    args: ["/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc","-modulewrap","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscine.swiftmodule","-o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/projetpiscine.swiftmodule.o","-target","x86_64-unknown-linux-gnu"]
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/home/ubuntu/projetpiscine/Sources/projetpiscine/main.swift"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/sources"]
+    description: "Write auxiliary file /home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/sources"
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Affichage.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/library.swiftmodule.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/main.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/projetpiscine.swiftmodule.o"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.product/Objects.LinkFileList"
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscinePackageDiscoveredTests.swiftmodule.o":
+    tool: shell
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageDiscoveredTests.swiftmodule"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscinePackageDiscoveredTests.swiftmodule.o"]
+    description: "Wrapping AST for projetpiscinePackageDiscoveredTests for debugging"
+    args: ["/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc","-modulewrap","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageDiscoveredTests.swiftmodule","-o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscinePackageDiscoveredTests.swiftmodule.o","-target","x86_64-unknown-linux-gnu"]
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/all-discovered-tests.swift","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/projetpiscineTests.swift"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/sources"]
+    description: "Write auxiliary file /home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/sources"
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/all-discovered-tests.swift":
+    tool: test-discovery-tool
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swift.o"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/all-discovered-tests.swift","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/projetpiscineTests.swift"]
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/projetpiscinePackageTests.swiftmodule.o":
+    tool: shell
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageTests.swiftmodule"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/projetpiscinePackageTests.swiftmodule.o"]
+    description: "Wrapping AST for projetpiscinePackageTests for debugging"
+    args: ["/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc","-modulewrap","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageTests.swiftmodule","-o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/projetpiscinePackageTests.swiftmodule.o","-target","x86_64-unknown-linux-gnu"]
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.derived/runner.swift"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/sources"]
+    description: "Write auxiliary file /home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/sources"
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.derived/runner.swift":
+    tool: test-entry-point-tool
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageDiscoveredTests.swiftmodule"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.derived/runner.swift"]
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Affichage.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/library.swiftmodule.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/main.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/projetpiscine.swiftmodule.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/all-discovered-tests.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscinePackageDiscoveredTests.swiftmodule.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscineTests.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/projetpiscinePackageTests.swiftmodule.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/runner.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swiftmodule.o"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.product/Objects.LinkFileList"
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swiftmodule.o":
+    tool: shell
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscineTests.swiftmodule"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swiftmodule.o"]
+    description: "Wrapping AST for projetpiscineTests for debugging"
+    args: ["/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc","-modulewrap","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscineTests.swiftmodule","-o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swiftmodule.o","-target","x86_64-unknown-linux-gnu"]
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/home/ubuntu/projetpiscine/Tests/projetpiscineTests/projetpiscineTests.swift"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/sources"]
+    description: "Write auxiliary file /home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/sources"
+
+  "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt"
+
+  "<library-x86_64-unknown-linux-gnu-debug.module>":
+    tool: phony
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Affichage.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/library.swiftmodule"]
+    outputs: ["<library-x86_64-unknown-linux-gnu-debug.module>"]
+
+  "<projetpiscine-x86_64-unknown-linux-gnu-debug.exe>":
+    tool: phony
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine"]
+    outputs: ["<projetpiscine-x86_64-unknown-linux-gnu-debug.exe>"]
+
+  "<projetpiscine-x86_64-unknown-linux-gnu-debug.module>":
+    tool: phony
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/main.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscine.swiftmodule"]
+    outputs: ["<projetpiscine-x86_64-unknown-linux-gnu-debug.module>"]
+
+  "<projetpiscinePackageDiscoveredTests-x86_64-unknown-linux-gnu-debug.module>":
+    tool: phony
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/all-discovered-tests.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscineTests.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageDiscoveredTests.swiftmodule"]
+    outputs: ["<projetpiscinePackageDiscoveredTests-x86_64-unknown-linux-gnu-debug.module>"]
+
+  "<projetpiscinePackageTests-x86_64-unknown-linux-gnu-debug.module>":
+    tool: phony
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/runner.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageTests.swiftmodule"]
+    outputs: ["<projetpiscinePackageTests-x86_64-unknown-linux-gnu-debug.module>"]
+
+  "<projetpiscinePackageTests-x86_64-unknown-linux-gnu-debug.test>":
+    tool: phony
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.xctest"]
+    outputs: ["<projetpiscinePackageTests-x86_64-unknown-linux-gnu-debug.test>"]
+
+  "<projetpiscineTests-x86_64-unknown-linux-gnu-debug.module>":
+    tool: phony
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscineTests.swiftmodule"]
+    outputs: ["<projetpiscineTests-x86_64-unknown-linux-gnu-debug.module>"]
+
+  "C.library-x86_64-unknown-linux-gnu-debug.module":
+    tool: shell
+    inputs: ["/home/ubuntu/projetpiscine/Sources/library/Affichage.swift","/home/ubuntu/projetpiscine/Sources/library/Carte.swift","/home/ubuntu/projetpiscine/Sources/library/Joueur.swift","/home/ubuntu/projetpiscine/Sources/library/PCarte.swift","/home/ubuntu/projetpiscine/Sources/library/PJoueur.swift","/home/ubuntu/projetpiscine/Sources/library/PPartie.swift","/home/ubuntu/projetpiscine/Sources/library/PPioche.swift","/home/ubuntu/projetpiscine/Sources/library/PPlateau.swift","/home/ubuntu/projetpiscine/Sources/library/Partie.swift","/home/ubuntu/projetpiscine/Sources/library/Pioche.swift","/home/ubuntu/projetpiscine/Sources/library/Plateau.swift","/home/ubuntu/projetpiscine/Sources/library/interface.swift","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/sources"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Affichage.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/library.swiftmodule"]
+    description: "Compiling Swift Module 'library' (12 sources)"
+    args: ["/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc","-module-name","library","-emit-dependencies","-emit-module","-emit-module-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/library.swiftmodule","-output-file-map","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/output-file-map.json","-parse-as-library","-incremental","-c","@/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/sources","-I","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules","-target","x86_64-unknown-linux-gnu","-enable-batch-mode","-index-store-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store","-Onone","-enable-testing","-j8","-DSWIFT_PACKAGE","-DDEBUG","-module-cache-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache","-parseable-output","-parse-as-library","-color-diagnostics","-swift-version","5","-g","-diagnostic-style=llvm","-Xcc","-fPIC","-Xcc","-g","-Xcc","-fno-omit-frame-pointer"]
+
+  "C.projetpiscine-x86_64-unknown-linux-gnu-debug.exe":
+    tool: shell
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Affichage.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/library.swiftmodule.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/main.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/projetpiscine.swiftmodule.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.product/Objects.LinkFileList"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine"]
+    description: "Linking ./.build/x86_64-unknown-linux-gnu/debug/projetpiscine"
+    args: ["/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc","-L","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug","-o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine","-module-name","projetpiscine","-emit-executable","-Xlinker","--defsym","-Xlinker","main=projetpiscine_main","-Xlinker","-rpath=$ORIGIN","@/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.product/Objects.LinkFileList","-target","x86_64-unknown-linux-gnu","-g","-diagnostic-style=llvm"]
+
+  "C.projetpiscine-x86_64-unknown-linux-gnu-debug.module":
+    tool: shell
+    inputs: ["/home/ubuntu/projetpiscine/Sources/projetpiscine/main.swift","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/library.swiftmodule","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/sources"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/main.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscine.swiftmodule"]
+    description: "Compiling Swift Module 'projetpiscine' (1 sources)"
+    args: ["/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc","-module-name","projetpiscine","-emit-dependencies","-emit-module","-emit-module-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscine.swiftmodule","-output-file-map","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/output-file-map.json","-incremental","-c","@/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/sources","-I","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules","-target","x86_64-unknown-linux-gnu","-enable-batch-mode","-index-store-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store","-Onone","-enable-testing","-j8","-DSWIFT_PACKAGE","-DDEBUG","-module-cache-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","projetpiscine_main","-color-diagnostics","-swift-version","5","-g","-diagnostic-style=llvm","-Xcc","-fPIC","-Xcc","-g","-Xcc","-fno-omit-frame-pointer"]
+
+  "C.projetpiscinePackageDiscoveredTests-x86_64-unknown-linux-gnu-debug.module":
+    tool: shell
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/all-discovered-tests.swift","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/projetpiscineTests.swift","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscineTests.swiftmodule","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/sources"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/all-discovered-tests.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscineTests.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageDiscoveredTests.swiftmodule"]
+    description: "Compiling Swift Module 'projetpiscinePackageDiscoveredTests' (2 sources)"
+    args: ["/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc","-module-name","projetpiscinePackageDiscoveredTests","-emit-dependencies","-emit-module","-emit-module-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageDiscoveredTests.swiftmodule","-output-file-map","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/output-file-map.json","-parse-as-library","-incremental","-c","@/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/sources","-I","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules","-target","x86_64-unknown-linux-gnu","-enable-batch-mode","-index-store-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store","-Onone","-enable-testing","-j8","-DSWIFT_PACKAGE","-DDEBUG","-module-cache-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache","-parseable-output","-parse-as-library","-color-diagnostics","-g","-diagnostic-style=llvm","-Xcc","-fPIC","-Xcc","-g","-Xcc","-fno-omit-frame-pointer"]
+
+  "C.projetpiscinePackageTests-x86_64-unknown-linux-gnu-debug.module":
+    tool: shell
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.derived/runner.swift","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscineTests.swiftmodule","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageDiscoveredTests.swiftmodule","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/sources"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/runner.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageTests.swiftmodule"]
+    description: "Compiling Swift Module 'projetpiscinePackageTests' (1 sources)"
+    args: ["/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc","-module-name","projetpiscinePackageTests","-emit-dependencies","-emit-module","-emit-module-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageTests.swiftmodule","-output-file-map","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/output-file-map.json","-parse-as-library","-incremental","-c","@/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/sources","-I","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules","-target","x86_64-unknown-linux-gnu","-enable-batch-mode","-index-store-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store","-Onone","-enable-testing","-j8","-DSWIFT_PACKAGE","-DDEBUG","-module-cache-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache","-parseable-output","-parse-as-library","-color-diagnostics","-g","-diagnostic-style=llvm","-Xcc","-fPIC","-Xcc","-g","-Xcc","-fno-omit-frame-pointer"]
+
+  "C.projetpiscinePackageTests-x86_64-unknown-linux-gnu-debug.test":
+    tool: shell
+    inputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Affichage.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/library.swiftmodule.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/main.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/projetpiscine.swiftmodule.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/all-discovered-tests.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscinePackageDiscoveredTests.swiftmodule.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscineTests.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/projetpiscinePackageTests.swiftmodule.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/runner.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swiftmodule.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.product/Objects.LinkFileList"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.xctest"]
+    description: "Linking ./.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.xctest"
+    args: ["/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc","-L","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug","-o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.xctest","-module-name","projetpiscinePackageTests","-emit-executable","-Xlinker","-rpath=$ORIGIN","@/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.product/Objects.LinkFileList","-target","x86_64-unknown-linux-gnu","-g","-diagnostic-style=llvm"]
+
+  "C.projetpiscineTests-x86_64-unknown-linux-gnu-debug.module":
+    tool: shell
+    inputs: ["/home/ubuntu/projetpiscine/Tests/projetpiscineTests/projetpiscineTests.swift","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/sources"]
+    outputs: ["/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swift.o","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscineTests.swiftmodule"]
+    description: "Compiling Swift Module 'projetpiscineTests' (1 sources)"
+    args: ["/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc","-module-name","projetpiscineTests","-emit-dependencies","-emit-module","-emit-module-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscineTests.swiftmodule","-output-file-map","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/output-file-map.json","-parse-as-library","-incremental","-c","@/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/sources","-I","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules","-target","x86_64-unknown-linux-gnu","-enable-batch-mode","-index-store-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store","-Onone","-enable-testing","-j8","-DSWIFT_PACKAGE","-DDEBUG","-module-cache-path","/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache","-parseable-output","-parse-as-library","-color-diagnostics","-swift-version","5","-g","-diagnostic-style=llvm","-Xcc","-fPIC","-Xcc","-g","-Xcc","-fno-omit-frame-pointer"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/home/ubuntu/projetpiscine/Sources/library/","/home/ubuntu/projetpiscine/Sources/projetpiscine/","/home/ubuntu/projetpiscine/Tests/projetpiscineTests/","/home/ubuntu/projetpiscine/Package.swift","/home/ubuntu/projetpiscine/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+

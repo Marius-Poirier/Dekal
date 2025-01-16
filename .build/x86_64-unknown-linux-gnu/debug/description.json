@@ -1,0 +1,1071 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.xctest",
+      "packagePath" : "/home/ubuntu/projetpiscine",
+      "productName" : "projetpiscinePackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+    "projetpiscinePackageDiscoveredTests"
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.library-x86_64-unknown-linux-gnu-debug.module" : {
+      "executable" : "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "fileList" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/sources",
+      "importPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/Affichage.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/Carte.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/Joueur.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/PCarte.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/PJoueur.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/PPartie.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/PPioche.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/PPlateau.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/Partie.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/Pioche.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/Plateau.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/interface.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "library",
+      "moduleOutputPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/library.swiftmodule",
+      "objects" : [
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Affichage.swift.o",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.swift.o",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.swift.o",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.swift.o",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.swift.o",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.swift.o",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.swift.o",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.swift.o",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.swift.o",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.swift.o",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.swift.o",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-unknown-linux-gnu",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-color-diagnostics",
+        "-swift-version",
+        "5",
+        "-g",
+        "-diagnostic-style=llvm",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-Xcc",
+        "-fno-omit-frame-pointer"
+      ],
+      "outputFileMapPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Affichage.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/library.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/home/ubuntu/projetpiscine/Sources/library/Affichage.swift",
+        "/home/ubuntu/projetpiscine/Sources/library/Carte.swift",
+        "/home/ubuntu/projetpiscine/Sources/library/Joueur.swift",
+        "/home/ubuntu/projetpiscine/Sources/library/PCarte.swift",
+        "/home/ubuntu/projetpiscine/Sources/library/PJoueur.swift",
+        "/home/ubuntu/projetpiscine/Sources/library/PPartie.swift",
+        "/home/ubuntu/projetpiscine/Sources/library/PPioche.swift",
+        "/home/ubuntu/projetpiscine/Sources/library/PPlateau.swift",
+        "/home/ubuntu/projetpiscine/Sources/library/Partie.swift",
+        "/home/ubuntu/projetpiscine/Sources/library/Pioche.swift",
+        "/home/ubuntu/projetpiscine/Sources/library/Plateau.swift",
+        "/home/ubuntu/projetpiscine/Sources/library/interface.swift"
+      ],
+      "tempsPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.projetpiscine-x86_64-unknown-linux-gnu-debug.module" : {
+      "executable" : "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "fileList" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/sources",
+      "importPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/projetpiscine/main.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/library.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "projetpiscine",
+      "moduleOutputPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscine.swiftmodule",
+      "objects" : [
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/main.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-unknown-linux-gnu",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "projetpiscine_main",
+        "-color-diagnostics",
+        "-swift-version",
+        "5",
+        "-g",
+        "-diagnostic-style=llvm",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-Xcc",
+        "-fno-omit-frame-pointer"
+      ],
+      "outputFileMapPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscine.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/home/ubuntu/projetpiscine/Sources/projetpiscine/main.swift"
+      ],
+      "tempsPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.projetpiscinePackageDiscoveredTests-x86_64-unknown-linux-gnu-debug.module" : {
+      "executable" : "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "fileList" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/sources",
+      "importPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/all-discovered-tests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/projetpiscineTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscineTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "projetpiscinePackageDiscoveredTests",
+      "moduleOutputPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageDiscoveredTests.swiftmodule",
+      "objects" : [
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/all-discovered-tests.swift.o",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscineTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-unknown-linux-gnu",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-color-diagnostics",
+        "-g",
+        "-diagnostic-style=llvm",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-Xcc",
+        "-fno-omit-frame-pointer"
+      ],
+      "outputFileMapPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/all-discovered-tests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscineTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageDiscoveredTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/all-discovered-tests.swift",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/projetpiscineTests.swift"
+      ],
+      "tempsPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.projetpiscinePackageTests-x86_64-unknown-linux-gnu-debug.module" : {
+      "executable" : "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "fileList" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/sources",
+      "importPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscineTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageDiscoveredTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "projetpiscinePackageTests",
+      "moduleOutputPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageTests.swiftmodule",
+      "objects" : [
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-unknown-linux-gnu",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-color-diagnostics",
+        "-g",
+        "-diagnostic-style=llvm",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-Xcc",
+        "-fno-omit-frame-pointer"
+      ],
+      "outputFileMapPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.projetpiscineTests-x86_64-unknown-linux-gnu-debug.module" : {
+      "executable" : "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "fileList" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/sources",
+      "importPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Tests/projetpiscineTests/projetpiscineTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "projetpiscineTests",
+      "moduleOutputPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscineTests.swiftmodule",
+      "objects" : [
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-unknown-linux-gnu",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-color-diagnostics",
+        "-swift-version",
+        "5",
+        "-g",
+        "-diagnostic-style=llvm",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-Xcc",
+        "-fno-omit-frame-pointer"
+      ],
+      "outputFileMapPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscineTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/home/ubuntu/projetpiscine/Tests/projetpiscineTests/projetpiscineTests.swift"
+      ],
+      "tempsPath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "library" : [
+      "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "-module-name",
+      "library",
+      "-incremental",
+      "-c",
+      "/home/ubuntu/projetpiscine/Sources/library/Affichage.swift",
+      "/home/ubuntu/projetpiscine/Sources/library/Carte.swift",
+      "/home/ubuntu/projetpiscine/Sources/library/Joueur.swift",
+      "/home/ubuntu/projetpiscine/Sources/library/PCarte.swift",
+      "/home/ubuntu/projetpiscine/Sources/library/PJoueur.swift",
+      "/home/ubuntu/projetpiscine/Sources/library/PPartie.swift",
+      "/home/ubuntu/projetpiscine/Sources/library/PPioche.swift",
+      "/home/ubuntu/projetpiscine/Sources/library/PPlateau.swift",
+      "/home/ubuntu/projetpiscine/Sources/library/Partie.swift",
+      "/home/ubuntu/projetpiscine/Sources/library/Pioche.swift",
+      "/home/ubuntu/projetpiscine/Sources/library/Plateau.swift",
+      "/home/ubuntu/projetpiscine/Sources/library/interface.swift",
+      "-I",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "-target",
+      "x86_64-unknown-linux-gnu",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-color-diagnostics",
+      "-swift-version",
+      "5",
+      "-g",
+      "-diagnostic-style=llvm",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-Xcc",
+      "-fno-omit-frame-pointer",
+      "-driver-use-frontend-path",
+      "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc"
+    ],
+    "projetpiscine" : [
+      "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "-module-name",
+      "projetpiscine",
+      "-incremental",
+      "-c",
+      "/home/ubuntu/projetpiscine/Sources/projetpiscine/main.swift",
+      "-I",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "-target",
+      "x86_64-unknown-linux-gnu",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "projetpiscine_main",
+      "-color-diagnostics",
+      "-swift-version",
+      "5",
+      "-g",
+      "-diagnostic-style=llvm",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-Xcc",
+      "-fno-omit-frame-pointer",
+      "-driver-use-frontend-path",
+      "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc"
+    ],
+    "projetpiscinePackageDiscoveredTests" : [
+      "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "-module-name",
+      "projetpiscinePackageDiscoveredTests",
+      "-incremental",
+      "-c",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/all-discovered-tests.swift",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/projetpiscineTests.swift",
+      "-I",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "-target",
+      "x86_64-unknown-linux-gnu",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-color-diagnostics",
+      "-g",
+      "-diagnostic-style=llvm",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-Xcc",
+      "-fno-omit-frame-pointer",
+      "-driver-use-frontend-path",
+      "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc"
+    ],
+    "projetpiscinePackageTests" : [
+      "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "-module-name",
+      "projetpiscinePackageTests",
+      "-incremental",
+      "-c",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.derived/runner.swift",
+      "-I",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "-target",
+      "x86_64-unknown-linux-gnu",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-color-diagnostics",
+      "-g",
+      "-diagnostic-style=llvm",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-Xcc",
+      "-fno-omit-frame-pointer",
+      "-driver-use-frontend-path",
+      "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc"
+    ],
+    "projetpiscineTests" : [
+      "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc",
+      "-module-name",
+      "projetpiscineTests",
+      "-incremental",
+      "-c",
+      "/home/ubuntu/projetpiscine/Tests/projetpiscineTests/projetpiscineTests.swift",
+      "-I",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules",
+      "-target",
+      "x86_64-unknown-linux-gnu",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-color-diagnostics",
+      "-swift-version",
+      "5",
+      "-g",
+      "-diagnostic-style=llvm",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-Xcc",
+      "-fno-omit-frame-pointer",
+      "-driver-use-frontend-path",
+      "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "library" : [
+
+    ],
+    "projetpiscine" : [
+      "library"
+    ],
+    "projetpiscinePackageDiscoveredTests" : [
+      "projetpiscineTests",
+      "projetpiscine",
+      "library"
+    ],
+    "projetpiscinePackageTests" : [
+      "projetpiscinePackageDiscoveredTests",
+      "projetpiscineTests",
+      "projetpiscine",
+      "library"
+    ],
+    "projetpiscineTests" : [
+      "projetpiscine",
+      "library"
+    ]
+  },
+  "testDiscoveryCommands" : {
+    "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/all-discovered-tests.swift" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swift.o"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/all-discovered-tests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/projetpiscineTests.swift"
+        }
+      ]
+    }
+  },
+  "testEntryPointCommands" : {
+    "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.derived/runner.swift" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/Modules/projetpiscinePackageDiscoveredTests.swiftmodule"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "writeCommands" : {
+    "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/Affichage.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/Carte.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/Joueur.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/PCarte.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/PJoueur.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/PPartie.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/PPioche.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/PPlateau.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/Partie.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/Pioche.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/Plateau.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/library/interface.swift"
+        }
+      ],
+      "outputFilePath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/sources"
+    },
+    "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Sources/projetpiscine/main.swift"
+        }
+      ],
+      "outputFilePath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/sources"
+    },
+    "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Affichage.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/library.swiftmodule.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/projetpiscine.swiftmodule.o"
+        }
+      ],
+      "outputFilePath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.product/Objects.LinkFileList"
+    },
+    "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/all-discovered-tests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.derived/projetpiscineTests.swift"
+        }
+      ],
+      "outputFilePath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/sources"
+    },
+    "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/sources"
+    },
+    "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Affichage.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Carte.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Joueur.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PCarte.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PJoueur.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPartie.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPioche.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/PPlateau.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Partie.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Pioche.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/Plateau.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/interface.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/library.build/library.swiftmodule.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscine.build/projetpiscine.swiftmodule.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/all-discovered-tests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscinePackageDiscoveredTests.swiftmodule.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageDiscoveredTests.build/projetpiscineTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/projetpiscinePackageTests.swiftmodule.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/projetpiscineTests.swiftmodule.o"
+        }
+      ],
+      "outputFilePath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscinePackageTests.product/Objects.LinkFileList"
+    },
+    "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/projetpiscine/Tests/projetpiscineTests/projetpiscineTests.swift"
+        }
+      ],
+      "outputFilePath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/projetpiscineTests.build/sources"
+    },
+    "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/home/ubuntu/Downloads/swift-6.0-RELEASE-ubuntu22.04/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/home/ubuntu/projetpiscine/.build/x86_64-unknown-linux-gnu/debug/swift-version--16826B02BAA3EC38.txt"
+    }
+  }
+}

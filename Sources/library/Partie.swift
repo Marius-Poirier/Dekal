@@ -1,6 +1,6 @@
 public struct Partie : PPartie,CustomStringConvertible{
     public var quiJoue: Joueur
-    public var nombreDeTourRestant: Int = 16
+    public var nombreDeTourRestant: Int = 1
     var phaseDeJeu: PhaseDeJeu = PhaseDeJeu.pioche
     public var joueurs : [Joueur]
     public var pioche : Pioche 
@@ -36,7 +36,7 @@ public struct Partie : PPartie,CustomStringConvertible{
 
     public func distribuer() -> [Carte]{
         var paquet_carte: [Carte] = []
-        for _ in 1...6{
+        for _ in 1...3{
             for j: Int in 1...10{
                 paquet_carte.append(Carte(v: j))
             }

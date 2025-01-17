@@ -24,9 +24,6 @@ func main(){
     partie = initialiser_partie(nb_joueurs: nombreJoueurs, noms_joueurs: nomsJoueurs)
 
     //On commence le jeu 
-    PremierTour(partie: &partie)
-    phase_dekal(partie: &partie)
-    partie.modifierNombreDeTourRestant()
     while partie.savoirNombreDeTourRestant() > 0 {
         phase_pioche(partie: &partie)
         phase_dekal(partie: &partie)

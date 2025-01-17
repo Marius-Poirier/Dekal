@@ -36,12 +36,13 @@ public struct Partie : PPartie,CustomStringConvertible{
 
     public func distribuer() -> [Carte]{
         var paquet_carte: [Carte] = []
-        for _ in 1...10{
+        for _ in 1...6{
             for j: Int in 1...10{
                 paquet_carte.append(Carte(v: j))
             }
         paquet_carte.shuffle()
         }
+        print(paquet_carte)
         return paquet_carte
     }
 }

@@ -19,5 +19,4 @@ public struct Carte : PCarte,CustomStringConvertible {
         self.valeur = v
         self.EstVisible = false
     }
-    
 }

@@ -121,14 +121,6 @@ func demo() {
     demoMain()
 }
 
-demo()
-
-
-
-
-
-
-
 func main(){
     var nombreJoueurs : Int=0
 
@@ -156,7 +148,7 @@ func main(){
             nomsJoueurs[i] = nom
             i += 1
         } else {
-            print("Nom invalide. Veuillez entrer un nom non valide.")
+            print("Nom invalide. Veuillez entrer un nom valide.")
             i -= 1 // Redemander le nom pour ce joueur
         }
     }
@@ -182,3 +174,18 @@ func main(){
 
 }
 
+func mode(){
+    print("Entrez le mode: (demo,jeu): ", terminator: "")
+        if let mode: String = readLine(), !mode.isEmpty { //On verifie que l'entree est une chaine de charactere non null
+            if mode == "demo"{
+                demo()
+            }
+            else if mode == "jeu"{
+                main()
+            }
+        } else {
+            print("mode invalide. Veuillez entrer un mode valide.")
+        }
+}
+
+mode()

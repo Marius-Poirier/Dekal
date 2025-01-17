@@ -1,3 +1,4 @@
+//type qui gère la carte, stocke sa valeur et son état
 public struct Carte : PCarte,CustomStringConvertible {
     public var valeur: Int = -1
     public var EstVisible: Bool = false

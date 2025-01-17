@@ -5,6 +5,7 @@ public enum Directions {
     case gauche
 }
 
+//type joueur qui gère le nom des joueurs, leur scores et leur plateaux respectifs
 public struct Joueur: Pjoueur, Equatable,CustomStringConvertible{
     public var score : Int = 0
     public var plateau : Plateau 
@@ -23,12 +24,10 @@ public struct Joueur: Pjoueur, Equatable,CustomStringConvertible{
         return lhs.score == rhs.score && lhs.nom == rhs.nom
     }
 
-    //Sert a rien?
     public mutating func selectionner_carte_jeu(position:[Int]) {
         plateau.enlever_carte(position:position)
     }
 
-    //Sert a rien?
     mutating func vouloir_pousser_carte(direction: Directions, carte:inout Carte) {
         plateau.pousser_carte(direction: direction, carte: &carte)
     }

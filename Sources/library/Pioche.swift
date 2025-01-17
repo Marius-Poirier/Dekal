@@ -1,3 +1,4 @@
+//type qui gère la pioche, 2 fonctionalités: ajouter et enlever une carte
 public struct Pioche: PPioche,CustomStringConvertible {
      var pioche: [Carte] // Propriété pour stocker les cartes, accessible en lecture seule publiquement
 

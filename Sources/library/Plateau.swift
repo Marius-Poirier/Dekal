@@ -1,3 +1,4 @@
+//type qui gère le plateau de carte du joueur, fonctionalités principales: décaler les cartes, calculer le score et inititalise le jeu des joueurs
 public struct Plateau: PPlateau,CustomStringConvertible{
     public var jeu : [[Carte]] = Array(repeating: Array(repeating: Carte(v: -1), count: 4), count: 4)
     public var position_carte_vide: [Int] = [-1,-1] //tableau de 2 termes le premier est la ligne, le deuxieme la collonne 

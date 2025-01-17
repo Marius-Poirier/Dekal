@@ -1,3 +1,5 @@
+//type le plus haut, gère le deroulement de la partie, transmet les actions a effectuer aux autres types et fait le lien entre la pioche et le plateau
+//gère aussi l'initialisation de la pioche
 public struct Partie : PPartie,CustomStringConvertible{
     public var quiJoue: Joueur
     public var nombreDeTourRestant: Int = 16

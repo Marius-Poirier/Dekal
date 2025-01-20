@@ -36,7 +36,7 @@ public func phase_pioche(partie: inout Partie) {
         print(partie.joueurs[j].nom,"\n")
         afficherPioche(piocheJeu: partie.pioche)
         print("\n")
-        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
+        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.obtenirJeu())
         var carteValide: Bool = false
         var ligne: Int = -1
         var colonne: Int = -1
@@ -44,9 +44,9 @@ public func phase_pioche(partie: inout Partie) {
             // Obtenir une colonne valide
             var colonneValide: Bool = false
             while !colonneValide {
-                print("Entrez le nombre de la colonne (entre 0 et \(partie.joueurs[j].plateau.jeu.count - 1)): ", terminator: "")
+                print("Entrez le nombre de la colonne (entre 0 et \(partie.joueurs[j].plateau.obtenirJeu().count - 1)): ", terminator: "")
                 if let input1: String = readLine(), let valeur: Int = Int(input1), 
-                valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {
+                valeur >= 0 && valeur < partie.joueurs[j].plateau.obtenirJeu().count {
                     colonne = valeur
                     colonneValide = true
                 } else {
@@ -57,16 +57,16 @@ public func phase_pioche(partie: inout Partie) {
             // Obtenir une ligne valide
             var ligneValide: Bool = false
             while !ligneValide {
-                print("Entrez le nombre de la ligne (entre 0 et \(partie.joueurs[j].plateau.jeu.count - 1)): ", terminator: "")
+                print("Entrez le nombre de la ligne (entre 0 et \(partie.joueurs[j].plateau.obtenirJeu().count - 1)): ", terminator: "")
                 if let input2: String = readLine(), let valeur: Int = Int(input2), 
-                valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {
+                valeur >= 0 && valeur < partie.joueurs[j].plateau.obtenirJeu().count {
                     ligne = valeur
                     ligneValide = true
                 } else {
                     print("Entrée invalide. Veuillez entrer un nombre valide pour la ligne.")
                 }
             }
-            if !partie.joueurs[j].plateau.jeu[ligne][colonne].EstVisible {
+            if !partie.joueurs[j].plateau.obtenirJeu()[ligne][colonne].EstVisible {
                 carteValide = true
             }
             else{
@@ -95,14 +95,14 @@ public func phase_dekal(partie: inout Partie) {
         afficherPioche(piocheJeu: partie.pioche)
         print("\n")
         print(partie.joueurs[j].nom," :\n")
-        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
+        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.obtenirJeu())
         // Obtenir un indice valide
         var indice: Int = -1
         var indiceValide: Bool = false
         while !indiceValide {
             print("Entrez l'indice de la carte a prendre dans la pioche (entre 0 et \(partie.joueurs.count - 1)): ", terminator: "")
             if let input1: String = readLine(), let valeur: Int = Int(input1), 
-               valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {//condition pour que l'indice de la carte soit valide
+               valeur >= 0 && valeur < partie.joueurs[j].plateau.obtenirJeu().count {//condition pour que l'indice de la carte soit valide
                 indice = valeur
                 indiceValide = true
             } else {
@@ -138,7 +138,7 @@ public func phase_dekal(partie: inout Partie) {
         }
         //Insertion de la carte dans le jeu et affichage 
         partie.joueurs[j].plateau.pousser_carte(direction: direction,carte: &carte)
-        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
+        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.obtenirJeu())
         j = (j + 1) % partie.joueurs.count
         compteur += 1
     }
@@ -157,15 +157,15 @@ public func PremierTour(partie: inout Partie){
         print(partie.joueurs[j].nom,"\n")
         afficherPioche(piocheJeu: partie.pioche)
         print("\n")
-        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
+        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.obtenirJeu())
         var colonne: Int = -1
         var ligne: Int = -1
 
         // Obtenir une colonne valide
-        while colonne < 0 || colonne >= partie.joueurs[j].plateau.jeu.count {
+        while colonne < 0 || colonne >= partie.joueurs[j].plateau.obtenirJeu().count {
             print("Entrez le numéro de la colonne : ", terminator: "")
             if let input1: String = readLine(), let valeur: Int = Int(input1), 
-                valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {                
+                valeur >= 0 && valeur < partie.joueurs[j].plateau.obtenirJeu().count {                
                     colonne = valeur
             } else {
                 print("Entrée invalide. Veuillez entrer un nombre valide pour la colonne. ")
@@ -174,9 +174,9 @@ public func PremierTour(partie: inout Partie){
         }
 
         // Obtenir une ligne valide
-        while ligne < 0 || ligne >= partie.joueurs[j].plateau.jeu[0].count {
+        while ligne < 0 || ligne >= partie.joueurs[j].plateau.obtenirJeu()[0].count {
             print("Entrez le numéro de la ligne : ", terminator: "")
-            if let input2: String = readLine(), let valeur: Int = Int(input2), valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu[colonne].count {
+            if let input2: String = readLine(), let valeur: Int = Int(input2), valeur >= 0 && valeur < partie.joueurs[j].plateau.obtenirJeu()[colonne].count {
                 ligne = valeur
             } else {
                 print("Entrée invalide. Veuillez entrer un nombre valide pour la ligne.")
@@ -184,7 +184,7 @@ public func PremierTour(partie: inout Partie){
         }
 
         // Calcul de la carte la plus faible
-        let carte: Carte = partie.joueurs[j].plateau.jeu[ligne][colonne]
+        let carte: Carte = partie.joueurs[j].plateau.obtenirJeu()[ligne][colonne]
         if carte.valeur < cartePlusFaible {
             cartePlusFaible = carte.valeur
             joueurPremier = partie.joueurs[j]
@@ -237,7 +237,7 @@ public func demo_phase_pioche(partie: inout Partie) {
         print("\n",partie.joueurs[j].nom,"\n")
         afficherPioche(piocheJeu: partie.pioche)
         print("\n")
-        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
+        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.obtenirJeu())
         print("\n")
         var carteValide: Bool = false
         var ligne: Int = -1
@@ -247,7 +247,7 @@ public func demo_phase_pioche(partie: inout Partie) {
             var colonneValide: Bool = false
             while !colonneValide {
                 if let input1: String = mockReadLine(), let valeur: Int = Int(input1), 
-                valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {
+                valeur >= 0 && valeur < partie.joueurs[j].plateau.obtenirJeu().count {
                     colonne = valeur
                     colonneValide = true
                 } else {
@@ -259,14 +259,14 @@ public func demo_phase_pioche(partie: inout Partie) {
             var ligneValide: Bool = false
             while !ligneValide {
                 if let input2: String = mockReadLine(), let valeur: Int = Int(input2), 
-                valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {
+                valeur >= 0 && valeur < partie.joueurs[j].plateau.obtenirJeu().count {
                     ligne = valeur
                     ligneValide = true
                 } else {
                     print("Entrée invalide. Veuillez entrer un nombre valide pour la ligne.")
                 }
             }
-            if !partie.joueurs[j].plateau.jeu[ligne][colonne].EstVisible {
+            if !partie.joueurs[j].plateau.obtenirJeu()[ligne][colonne].EstVisible {
                 carteValide = true
             }
             else{
@@ -297,14 +297,14 @@ public func demo_phase_dekal(partie: inout Partie) {
         afficherPioche(piocheJeu: partie.pioche)
         print("\n")
         print("jeu avant decale :\n")
-        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
+        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.obtenirJeu())
         print("\n")
         // Obtenir un indice valide
         var indice: Int = -1
         var indiceValide: Bool = false
         while !indiceValide {
             if let input1: String = mockReadLine(), let valeur: Int = Int(input1), 
-               valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {//condition pour que l'indice de la carte soit valide
+               valeur >= 0 && valeur < partie.joueurs[j].plateau.obtenirJeu().count {//condition pour que l'indice de la carte soit valide
                 indice = valeur
                 indiceValide = true
             } else {
@@ -341,7 +341,7 @@ public func demo_phase_dekal(partie: inout Partie) {
         //Insertion de la carte dans le jeu et affichage 
         partie.joueurs[j].plateau.pousser_carte(direction: direction,carte: &carte)
         print("jeu après decale :\n")
-        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
+        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.obtenirJeu())
         print("\n")
 
         j = (j + 1) % partie.joueurs.count
@@ -363,16 +363,16 @@ public func demo_PremierTour(partie: inout Partie){
         print(partie.joueurs[j].nom,"\n")
         afficherPioche(piocheJeu: partie.pioche)
         print("\n")
-        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.jeu)
+        afficherCartesJoueur(jeuJoueur: partie.joueurs[j].plateau.obtenirJeu())
         print("\n")
         var colonne: Int = -1
         var ligne: Int = -1
 
         // Obtenir une colonne valide
         
-        while colonne < 0 || colonne >= partie.joueurs[j].plateau.jeu.count {
+        while colonne < 0 || colonne >= partie.joueurs[j].plateau.obtenirJeu().count {
             if let input1: String = mockReadLine() {
-                if let valeur: Int = Int(input1), valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu.count {
+                if let valeur: Int = Int(input1), valeur >= 0 && valeur < partie.joueurs[j].plateau.obtenirJeu().count {
                     colonne = valeur
                 } else {
                     print("Entrée invalide. Veuillez entrer un nombre valide pour la colonne. DEMO")
@@ -381,8 +381,8 @@ public func demo_PremierTour(partie: inout Partie){
         }
 
         // Obtenir une ligne valide
-        while ligne < 0 || ligne >= partie.joueurs[j].plateau.jeu[0].count {
-            if let input2: String = mockReadLine(), let valeur: Int = Int(input2), valeur >= 0 && valeur < partie.joueurs[j].plateau.jeu[colonne].count {
+        while ligne < 0 || ligne >= partie.joueurs[j].plateau.obtenirJeu()[0].count {
+            if let input2: String = mockReadLine(), let valeur: Int = Int(input2), valeur >= 0 && valeur < partie.joueurs[j].plateau.obtenirJeu()[colonne].count {
                 ligne = valeur
 
             } else {
@@ -391,7 +391,7 @@ public func demo_PremierTour(partie: inout Partie){
         }
 
         // Calcul de la carte la plus faible
-        let carte: Carte = partie.joueurs[j].plateau.jeu[ligne][colonne]
+        let carte: Carte = partie.joueurs[j].plateau.obtenirJeu()[ligne][colonne]
         if carte.valeur < cartePlusFaible {
             cartePlusFaible = carte.valeur
             joueurPremier = partie.joueurs[j]

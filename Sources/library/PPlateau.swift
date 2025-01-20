@@ -1,5 +1,5 @@
 protocol PPlateau{
-    var jeu :[[Carte]] {get set}
+    var jeu :[[Carte]] {get}
     var position_carte_vide: [Int] {get set} 
 
 

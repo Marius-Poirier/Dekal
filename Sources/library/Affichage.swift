@@ -18,7 +18,7 @@ public func afficherCartesJoueur(jeuJoueur: [[Carte]]) {
 
 //On affiche la pioche
 public func afficherPioche(piocheJeu: Pioche) {
-    for carte: Carte in piocheJeu.pioche {
+    for carte: Carte in piocheJeu.obtenirPioche() {
         print("\(carte.valeur)", terminator: "\t")
     }
 }

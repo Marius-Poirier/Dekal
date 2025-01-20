@@ -1,6 +1,6 @@
 //type qui gère la pioche, 2 fonctionalités: ajouter et enlever une carte
 public struct Pioche: PPioche,CustomStringConvertible {
-     var pioche: [Carte] // Propriété pour stocker les cartes, accessible en lecture seule publiquement
+     private(set) var pioche: [Carte] // Propriété pour stocker les cartes, accessible en lecture seule publiquement
 
     // Initialisation avec une taille définie
     public init(taille: Int) {
@@ -9,6 +9,10 @@ public struct Pioche: PPioche,CustomStringConvertible {
 
     public var description: String {
         return "\(pioche)"
+    }
+
+    public func obtenirPioche() -> [Carte] {
+        return pioche
     }
 
     public mutating func enlever_carte_pioche(position: Int) -> Carte {

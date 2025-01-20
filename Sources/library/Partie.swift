@@ -20,7 +20,7 @@ public struct Partie : PPartie,CustomStringConvertible{
     }
 
     public mutating func enlever_carte_joueur(position:[Int], joueur:Int){
-        pioche.ajouter_carte_pioche(carte:joueurs[joueur].plateau.jeu[position[0]][position[1]])
+        pioche.ajouter_carte_pioche(carte:joueurs[joueur].plateau.obtenirJeu()[position[0]][position[1]])
         joueurs[joueur].plateau.enlever_carte(position: position)
     }
 

@@ -1,23 +1,27 @@
-//type qui gère le plateau de carte du joueur, fonctionalités principales: décaler les cartes, calculer le score et inititalise le jeu des joueurs
-public struct Plateau: PPlateau,CustomStringConvertible{
-    public var jeu : [[Carte]] = Array(repeating: Array(repeating: Carte(v: -1), count: 4), count: 4)
-    public var position_carte_vide: [Int] = [-1,-1] //tableau de 2 termes le premier est la ligne, le deuxieme la collonne 
-    
+public struct Plateau: PPlateau, CustomStringConvertible {
+    // Jeu est maintenant privé
+    private(set) var jeu: [[Carte]] = Array(repeating: Array(repeating: Carte(v: -1), count: 4), count: 4)
+    public var position_carte_vide: [Int] = [-1, -1] // tableau de 2 termes le premier est la ligne, le deuxième la colonne
+
     public var description: String {
-        var retour : String = ""
-        for elt: [Carte] in jeu{
+        var retour: String = ""
+        for elt: [Carte] in jeu {
             retour += "\(elt)\n"
         }
         return "\(retour)"
     }
 
+    public func obtenirJeu() -> [[Carte]] {
+        return jeu
+    }
+
     // Calcul des directions possibles en fonction de la position de la carte vide
-    var deplacements_possibles: [Directions]{
+    var deplacements_possibles: [Directions] {
         let lignes: Int = jeu.count
         let colonnes: Int = jeu[0].count
         var directions: [Directions] = [Directions.haut, Directions.bas, Directions.droite, Directions.gauche]
-        var complet: Bool = true 
-        
+        var complet: Bool = true
+
         if position_carte_vide[1] >= colonnes - 1 {
             directions.remove(at: 2)
             complet = false
@@ -50,7 +54,7 @@ public struct Plateau: PPlateau,CustomStringConvertible{
         let colonnes = jeu[0].count
 
         guard position_carte_vide[0] >= 0, position_carte_vide[0] < lignes,
-            position_carte_vide[1] >= 0, position_carte_vide[1] < colonnes else {
+              position_carte_vide[1] >= 0, position_carte_vide[1] < colonnes else {
             print("Erreur : position_carte_vide hors limites.")
             return
         }
@@ -71,47 +75,46 @@ public struct Plateau: PPlateau,CustomStringConvertible{
             position_carte_vide[1] -= 1
 
         case .bas:
-            for collone in stride(from: position_carte_vide[0], to: lignes - 1, by: 1) {
-                jeu[collone][position_carte_vide[1]] = jeu[collone + 1][position_carte_vide[1]]
+            for ligne in stride(from: position_carte_vide[0], to: lignes - 1, by: 1) {
+                jeu[ligne][position_carte_vide[1]] = jeu[ligne + 1][position_carte_vide[1]]
             }
             jeu[lignes - 1][position_carte_vide[1]] = carte
             position_carte_vide[0] += 1
 
         case .haut:
-            for collone in stride(from: position_carte_vide[0], to: 0, by: -1) {
-                jeu[collone][position_carte_vide[1]] = jeu[collone - 1][position_carte_vide[1]]
+            for ligne in stride(from: position_carte_vide[0], to: 0, by: -1) {
+                jeu[ligne][position_carte_vide[1]] = jeu[ligne - 1][position_carte_vide[1]]
             }
             jeu[0][position_carte_vide[1]] = carte
             position_carte_vide[0] -= 1
         }
     }
 
-    public mutating func enlever_carte(position:[Int]){
+    public mutating func enlever_carte(position: [Int]) {
         position_carte_vide = position
-        jeu[position[0]][position[1]] = Carte(v: -2)    
+        jeu[position[0]][position[1]] = Carte(v: -2)
     }
 
-    public func calcul_score() -> Int{
+    public func calcul_score() -> Int {
         var score: Int = 0
-        for i: Int in 0...(jeu.count-1){
-            for j: Int in 0...(jeu[i].count-1){
-                if annule_valeur(position: [i, j]) == false{
+        for i: Int in 0...(jeu.count - 1) {
+            for j: Int in 0...(jeu[i].count - 1) {
+                if !annule_valeur(position: [i, j]) {
                     score += jeu[i][j].valeur
                 }
             }
         }
         return score
     }
+
     public func annule_valeur(position: [Int]) -> Bool {
         let ligne = position[0]
         let colonne = position[1]
 
-        // Vérifie que la position est valide
         guard ligne >= 0, ligne < jeu.count, colonne >= 0, colonne < jeu[0].count else {
             return false
         }
 
-        // Vérifie les cartes adjacentes en respectant les limites
         if ligne + 1 < jeu.count {
             if jeu[ligne + 1][colonne].valeur == jeu[ligne][colonne].valeur {
                 return true
@@ -136,14 +139,12 @@ public struct Plateau: PPlateau,CustomStringConvertible{
         return false
     }
 
-
-    public mutating func inititaliser_jeu(paquet: inout [Carte]){
-        for j: Int in 0...3{
-            for i: Int in 0...3{
+    public mutating func inititaliser_jeu(paquet: inout [Carte]) {
+        for j: Int in 0...3 {
+            for i: Int in 0...3 {
                 jeu[j][i] = paquet[0]
-                paquet.removeFirst() 
+                paquet.removeFirst()
             }
         }
     }
 }
-

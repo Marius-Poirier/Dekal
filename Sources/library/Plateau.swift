@@ -1,5 +1,5 @@
+//ce type sert principalement a déplacer les cartes du plateau et a les initialiser
 public struct Plateau: PPlateau, CustomStringConvertible {
-    // Jeu est maintenant privé
     private(set) var jeu: [[Carte]] = Array(repeating: Array(repeating: Carte(v: -1), count: 4), count: 4)
     public var position_carte_vide: [Int] = [-1, -1] // tableau de 2 termes le premier est la ligne, le deuxième la colonne
 
@@ -13,6 +13,10 @@ public struct Plateau: PPlateau, CustomStringConvertible {
 
     public func obtenirJeu() -> [[Carte]] {
         return jeu
+    }
+    public mutating func mettreAJourCarte(ligne: Int,colonne:Int,carte: Carte) {
+        precondition(ligne >= 0 && ligne < 4 && colonne >= 0 && colonne < 4, "Erreur : indices hors limites")
+        jeu[ligne][colonne] = carte
     }
 
     // Calcul des directions possibles en fonction de la position de la carte vide

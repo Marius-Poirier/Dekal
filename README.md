@@ -29,5 +29,5 @@ Lancer le programme depuis le répertoire du jeu à l'aide de la commande `swift
 
 
 ## Auteurs
-* **Clément Frassier** _alias_ [@tom.cantillon](https://gitlab.polytech.umontpellier.fr/clement.frassier)
+* **Clément Frassier** _alias_ [@clement.frassier](https://gitlab.polytech.umontpellier.fr/clement.frassier)
 * **Marius Poirier** _alias_ [@marius.poirier](https://gitlab.polytech.umontpellier.fr/marius.poirier)
